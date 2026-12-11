@@ -1031,6 +1031,10 @@ h3 {
 
 .paper-content>p:last-of-type {
   margin: var(--space-3) 0 0;
+  font-size: clamp(0.82rem, 0.79rem + 0.16vw, 0.9rem);
+  line-height: 1.6;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .badge {
