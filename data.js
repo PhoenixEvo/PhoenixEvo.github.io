@@ -3,6 +3,14 @@
 const SiteData = {
   news: [
     {
+      datetime: "2026-12",
+      dateEn: "Dec 2026",
+      dateVi: "12/2026",
+      en: "Our paper \"EmoViS: Emoji-Augmented ViSoBERT for Fine-Grained Multi-Label Emotion Recognition in Vietnamese Social Media Text\" has been accepted to the International Conference on Autonomous Machine Intelligence (AMI 2027, Springer CCIS).",
+      vi: "Bài báo \"EmoViS: Emoji-Augmented ViSoBERT for Fine-Grained Multi-Label Emotion Recognition in Vietnamese Social Media Text\" đã được chấp nhận tại Hội nghị Quốc tế về Trí tuệ Máy Tự chủ (AMI 2027, Springer CCIS).",
+      extra: false
+    },
+    {
       datetime: "2026-07",
       dateEn: "Jul 2026",
       dateVi: "07/2026",
@@ -713,6 +721,29 @@ const SiteData = {
   papers: [
     {
       status: "accepted",
+      titleEn: "EmoViS: Emoji-Augmented ViSoBERT for Fine-Grained Multi-Label Emotion Recognition in Vietnamese Social Media Text",
+      titleVi: "EmoViS: Emoji-Augmented ViSoBERT for Fine-Grained Multi-Label Emotion Recognition in Vietnamese Social Media Text",
+      authors: [
+        { name: "Nhat-Phat Nguyen", bold: true, corresponding: false },
+        { name: "Tran-Tan-Phat Bui", bold: false, corresponding: false },
+        { name: "Gia-Han Huynh", bold: false, corresponding: false },
+        { name: "Van-Quy Hoang", bold: false, corresponding: true, supervisor: true },
+        { name: "Danh-Huong Bui", bold: false, corresponding: false }
+      ],
+      venueEn: "International Conference on Autonomous Machine Intelligence (AMI 2027) · Springer CCIS",
+      venueVi: "Hội nghị Quốc tế về Trí tuệ Máy Tự chủ (AMI 2027) · Springer CCIS",
+      venueUrl: "https://ami-conf.org/2027/",
+      descEn: "Fine-grained multi-label emotion recognition on Vietnamese social-media text combines informal orthography, frequent emoji usage, and a long-tailed 28-label prediction space. When text normalization already converts emoji into textual descriptions, it remains unclear whether an explicit external emoji representation provides additional predictive value. To address this question, we evaluate EmoViS, a dual-branch architecture that pairs ViSoBERT encodings of normalized text with a fixed Emoji2Vec branch extracted from raw Unicode emoji, on the ViGoEmotions benchmark. Using shared data splits, text normalization, three random seeds, and validation-only ensemble threshold selection, we compare matched branch-off and branch-on configurations under weighted binary cross-entropy and under asymmetric loss with class-balanced reweighting. Across 2,067 test comments, three-seed ensembles reach 0.6248 to 0.6281 Macro-F1, while adding the emoji branch changes Macro-F1 from 0.6281 to 0.6264 under weighted binary cross-entropy and from 0.6248 to 0.6271 under asymmetric loss with class-balanced reweighting. Paired 95% bootstrap confidence intervals span zero for both Macro-F1 and mean average precision under both objectives, with no statistically significant difference after Holm–Bonferroni adjustment. A coverage audit further shows that only 424 of 2,067 test comments contain an in-vocabulary Emoji2Vec symbol, and exploratory subgroup intervals also include zero, leaving the incremental benefit of the fixed emoji branch uncertain and the individual effects of asymmetric focusing and class-balanced reweighting unresolved.",
+      descVi: "Nhận diện cảm xúc đa nhãn chi tiết trên văn bản mạng xã hội tiếng Việt kết hợp đặc thù chính tả không chuẩn, tần suất sử dụng emoji cao và không gian dự đoán 28 nhãn có phân bố đuôi dài. Khi bước chuẩn hóa văn bản đã chuyển đổi emoji sang mô tả dạng chữ, liệu một biểu diễn emoji tường minh từ bên ngoài có mang lại thêm giá trị dự đoán hay không vẫn là câu hỏi bỏ ngỏ. Để giải quyết vấn đề này, chúng tôi đánh giá EmoViS — kiến trúc hai nhánh kết hợp biểu diễn ViSoBERT của văn bản đã chuẩn hóa với nhánh Emoji2Vec cố định trích xuất từ emoji Unicode gốc — trên bộ benchmark ViGoEmotions. Sử dụng chung cách chia dữ liệu, quy trình chuẩn hóa văn bản, ba random seed và lựa chọn ngưỡng ensemble chỉ trên tập validation, chúng tôi so sánh đối chứng hai cấu hình tắt nhánh và bật nhánh với hàm mất mát weighted binary cross-entropy và asymmetric loss kết hợp tái trọng số cân bằng lớp (class-balanced reweighting). Trên 2.067 bình luận kiểm tra, các mô hình ensemble ba seed đạt từ 0.6248 đến 0.6281 Macro-F1, trong khi việc bổ sung nhánh emoji làm thay đổi Macro-F1 từ 0.6281 sang 0.6264 với weighted binary cross-entropy và từ 0.6248 sang 0.6271 với asymmetric loss kết hợp tái trọng số cân bằng lớp. Khoảng tin cậy bootstrap theo cặp 95% đều chứa giá trị 0 cho cả Macro-F1 lẫn mean average precision dưới cả hai hàm mục tiêu, không có khác biệt có ý nghĩa thống kê sau hiệu chỉnh Holm–Bonferroni. Phân tích độ phủ tiếp tục cho thấy chỉ 424 trên 2.067 bình luận kiểm tra chứa ký tự nằm trong từ điển Emoji2Vec, và các khoảng tin cậy trên nhóm con thăm dò cũng chứa 0, khiến lợi ích gia tăng của nhánh emoji cố định vẫn chưa chắc chắn cũng như tác động riêng lẻ của cơ chế tập trung bất đối xứng và tái trọng số cân bằng lớp chưa thể tách biệt.",
+      hasBadge: true,
+      badgeKey: "badge.conference",
+      links: { code: "https://github.com/PhoenixEvo/vietnamese-emoji-emotion-recognition", pdf: null },
+      image: "./assets/projects/EmoViS.webp",
+      imageAlt: "Dual-branch EmoViS architecture pairing a ViSoBERT text encoder with a fixed 300-dimensional Emoji2Vec projection branch and a GELU fusion classifier for 28-label Vietnamese emotion recognition.",
+      codeAriaLabel: "View code for EmoViS"
+    },
+    {
+      status: "accepted",
       titleEn: "Adaptive Density-Based Geometry Compression for Efficient 3D Gaussian Splatting",
       titleVi: "Adaptive Density-Based Geometry Compression for Efficient 3D Gaussian Splatting",
       authors: [
@@ -723,8 +754,8 @@ const SiteData = {
       venueEn: "The 8th International Conference on Green Technology and Sustainable Development (GTSD 2026) · Springer Track",
       venueVi: "Hội nghị Khoa học Quốc tế về Công nghệ Xanh và Phát triển Bền vững lần thứ 8 (GTSD 2026) · Track Springer",
       venueUrl: "https://gtsd2026.hcmute.edu.vn",
-      descEn: "Introduced a geometry-aware compression method using adaptive density estimation to remove spatially redundant Gaussian primitives while preserving critical structures, achieving a 30% Gaussian reduction while largely preserving average rendering quality across 11 scenes on two standard benchmarks.",
-      descVi: "Đề xuất một phương pháp nén dựa trên hình học sử dụng ước lượng mật độ thích nghi để loại bỏ các thành phần Gaussian dư thừa về mặt không gian trong khi vẫn giữ cấu trúc quan trọng, đạt mức giảm 30% số lượng Gaussian mà vẫn cơ bản duy trì chất lượng hiển thị trung bình trên 11 cảnh thuộc hai bộ benchmark tiêu chuẩn.",
+      descEn: "3D Gaussian Splatting enables fast rendering but suffers from uncontrolled Gaussian accumulation during training, limiting scalability on memory-constrained devices. Standard opacity-based pruning is geometry-agnostic and cannot distinguish spatial redundancy from geometric importance. We propose Adaptive Density Pruning (ADP), which estimates local spatial density using adaptive-bandwidth kernel density estimation over k-nearest-neighbor neighborhoods to identify redundant Gaussians in densely populated regions. ADP combines this spatial density signal with opacity and gradient-based importance protection inside a budget-controlled Top-K pruning step. Across nine Mip-NeRF 360 scenes, ADP achieves 30% Gaussian reduction with an average PSNR change of +0.031 dB (28.13 vs. 28.10 dB), and 50% reduction with an average PSNR change of -0.073 dB (28.03 vs. 28.10 dB). On two Tanks & Temples scenes, ADP maintains or improves PSNR at both 30% and 50% compression. These results demonstrate that explicit local density estimation provides an effective signal for controlled 3D Gaussian Splatting compression without sacrificing visual fidelity.",
+      descVi: "3D Gaussian Splatting cho phép hiển thị nhanh nhưng gặp phải tình trạng tích tụ Gaussian không kiểm soát trong quá trình huấn luyện, làm hạn chế khả năng mở rộng trên các thiết bị có bộ nhớ hạn chế. Phương pháp cắt tỉa dựa trên độ mờ (opacity) tiêu chuẩn không nhận biết hình học và không thể phân biệt giữa sự dư thừa không gian với tầm quan trọng hình học. Chúng tôi đề xuất Adaptive Density Pruning (ADP), sử dụng ước lượng mật độ hạt nhân có băng thông thích nghi (adaptive-bandwidth kernel density estimation) trên các vùng lân cận k láng giềng gần nhất để ước lượng mật độ không gian cục bộ nhằm xác định các Gaussian dư thừa ở những vùng tập trung dày đặc. ADP kết hợp tín hiệu mật độ không gian này với độ mờ và cơ chế bảo vệ tầm quan trọng dựa trên gradient trong một bước cắt tỉa Top-K có kiểm soát ngân sách. Trên 9 cảnh của bộ Mip-NeRF 360, ADP đạt mức giảm 30% số lượng Gaussian với độ thay đổi PSNR trung bình là +0.031 dB (28.13 so với 28.10 dB), và giảm 50% với độ thay đổi PSNR trung bình là -0.073 dB (28.03 so với 28.10 dB). Trên 2 cảnh của bộ Tanks & Temples, ADP duy trì hoặc cải thiện PSNR ở cả hai mức nén 30% và 50%. Các kết quả này cho thấy việc ước lượng mật độ cục bộ tường minh cung cấp một tín hiệu hiệu quả để nén 3D Gaussian Splatting có kiểm soát mà không làm suy giảm độ trung thực thị giác.",
       hasBadge: true,
       badgeKey: "badge.conference",
       detailId: "project-showcase-2026",
@@ -742,13 +773,13 @@ const SiteData = {
       titleVi: "Self-Supervised CT Through-Plane Interpolation via Residual 3D Gaussian Splatting",
       authors: [
         { name: "Nhat-Phat Nguyen", bold: true, corresponding: false },
-        { name: "Quoc-Hung Pham", bold: false, corresponding: false },
-        { name: "Van-Dung Hoang", bold: false, corresponding: true, supervisor: true }
+        { name: "Quoc-Hung Pham", bold: false, corresponding: true },
+        { name: "Van-Dung Hoang", bold: false, corresponding: false, supervisor: true }
       ],
       venueEn: "Independent Research · 2026",
       venueVi: "Nghiên cứu độc lập · 2026",
-      descEn: "A self-supervised approach to CT through-plane interpolation using residual 3D Gaussian Splatting. Reconstructs high-resolution volumetric CT stacks from sparse axial slices without paired supervision.",
-      descVi: "Một phương pháp tự giám sát cho nội suy lát cắt CT theo trục through-plane bằng residual 3D Gaussian Splatting. Phương pháp tái dựng các chồng CT thể tích độ phân giải cao từ các lát cắt axial thưa mà không cần dữ liệu giám sát theo cặp.",
+      descEn: "Clinical computed tomography volumes often suffer from coarse longitudinal slice spacing, causing blurring and staircase artefacts in coronal and sagittal views. This paper investigates whether per-volume three-dimensional Gaussian splatting can recover through-plane anatomical detail beyond classical cubic interpolation under simulated sparse axial sampling without external training data, and compares its fidelity, volumetric continuity, and computational cost against dense residual voxel grids, tri-plane implicit neural representations, and supervised convolutional networks. The framework fits axis-aligned residual Gaussians over a clamped Catmull-Rom cubic baseline using a separable slice renderer and a spatial-frequency objective computed strictly on observed axial slices. Across 21 held-out multi-organ test scans at sparsity ratios 2, 3, and 4, residual Gaussian splatting attains 42.62, 38.61, and 36.20 decibels peak signal-to-noise ratio, exceeding unanchored Gaussian splatting by 9.53 decibels on matched 10-volume 500,000-primitive ablations and outperforming dense residual voxel grids on all reported fidelity and continuity metrics. Under consistent intensity clamping and Holm-Bonferroni correction, however, clamped cubic interpolation (43.06, 38.74, and 36.31 decibels) significantly outperforms it on 10 of 18 primary tests, whereas adding relative slice position improves supervised U-Net accuracy by 1.43 to 1.94 decibels at roughly twice the perceptual error. Through-plane culling lowers estimated forward-rendering matrix-multiplication compute from 839–1049 to 21.4–53.8 billion floating-point operations per slice, while in a 30,000-primitive pilot full quaternion splatting raises accuracy by 1.77 decibels at 13.7 times longer training.",
+      descVi: "Các ảnh chụp cắt lớp vi tính (CT) lâm sàng thường có khoảng cách lát cắt theo chiều dọc lớn, gây ra hiện tượng mờ và nhiễu bậc thang trên mặt phẳng coronal và sagittal. Bài báo này khảo sát xem liệu 3D Gaussian Splatting huấn luyện riêng cho từng thể tích có thể khôi phục chi tiết giải phẫu theo trục through-plane vượt qua nội suy bậc ba cổ điển trong điều kiện lấy mẫu lát cắt axial thưa mô phỏng mà không cần dữ liệu huấn luyện bên ngoài hay không, đồng thời so sánh độ trung thực, tính liên tục thể tích và chi phí tính toán với lưới voxel phần dư dày đặc (dense residual voxel grids), biểu diễn thần kinh ẩn ba mặt phẳng (tri-plane INRs) và mạng tích chập có giám sát. Hệ thống khớp các Gaussian phần dư căn chỉnh theo trục trên nền nội suy bậc ba Catmull-Rom có giới hạn biên độ, sử dụng bộ kết xuất lát cắt tách biệt và hàm mục tiêu không gian–tần số tính hoàn toàn trên các lát cắt axial quan sát được. Trên 21 ca chụp CT đa cơ quan kiểm tra độc lập ở các tỷ lệ thưa 2, 3 và 4, 3D Gaussian Splatting phần dư đạt PSNR lần lượt là 42.62, 38.61 và 36.20 dB, vượt trội hơn 9.53 dB so với Gaussian Splatting không neo nền trên thực nghiệm đối chứng 10 thể tích (500.000 phần tử) và vượt qua lưới voxel phần dư dày đặc trên mọi chỉ số độ trung thực và tính liên tục được báo cáo. Tuy nhiên, khi áp dụng giới hạn cường độ nhất quán và hiệu chỉnh Holm-Bonferroni, nội suy bậc ba có giới hạn biên độ (43.06, 38.74 và 36.31 dB) vượt trội có ý nghĩa thống kê trên 10/18 phép kiểm định chính, trong khi việc bổ sung vị trí lát cắt tương đối cải thiện độ chính xác của U-Net có giám sát thêm 1.43 đến 1.94 dB nhưng có sai số cảm nhận xấp xỉ gấp đôi. Cơ chế loại bỏ theo trục through-plane giúp giảm chi phí nhân ma trận ước tính khi kết xuất thuận từ 839–1049 xuống còn 21.4–53.8 tỷ phép tính dấu phẩy động mỗi lát cắt, trong khi ở thử nghiệm thí điểm 30.000 phần tử, splatting với quaternion đầy đủ tăng độ chính xác thêm 1.77 dB với thời gian huấn luyện dài hơn 13.7 lần.",
       hasBadge: false,
       badgeKey: null,
       links: { code: "https://github.com/PhoenixEvo/ct-slice-interpolation-3dgs", pdf: null },
