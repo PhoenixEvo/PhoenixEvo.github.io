@@ -724,8 +724,8 @@ const SiteData = {
       slug: "emovis", short: "EmoViS", venueShort: "AMI 2027",
       milestone: { date: "Dec 2026", en: "Accepted at AMI 2027", vi: "Được chấp nhận tại AMI 2027" },
       status: "accepted",
-      summaryEn: "On ViGoEmotions, adding a fixed emoji branch to ViSoBERT did not significantly change Macro-F1 or mean average precision under either loss function.",
-      summaryVi: "Trên ViGoEmotions, việc thêm nhánh emoji cố định vào ViSoBERT không làm thay đổi có ý nghĩa thống kê Macro-F1 hay mAP với cả hai hàm mất mát.",
+      summaryEn: "EmoViS tests whether encoding emoji separately helps identify multiple emotions in a single Vietnamese social media comment. ViSoBERT processes the text, including emoji descriptions, while Emoji2Vec encodes the original emoji.",
+      summaryVi: "EmoViS kiểm tra xem việc mã hóa riêng emoji có giúp nhận diện nhiều cảm xúc trong cùng một bình luận tiếng Việt trên mạng xã hội hay không. ViSoBERT xử lý văn bản đã thay emoji bằng lời mô tả, còn Emoji2Vec mã hóa các emoji gốc.",
       results: {
         contextEn: "ViGoEmotions · three-seed ensembles",
         contextVi: "ViGoEmotions · tổ hợp mô hình từ ba seed",
@@ -811,8 +811,8 @@ const SiteData = {
       slug: "ct", short: "3DGS-RES", venueShort: "Preprint",
       milestone: { date: "2026", en: "3DGS-RES · CT interpolation preprint", vi: "3DGS-RES · Bản thảo nội suy CT" },
       status: "preprint",
-      summaryEn: "3DGS-RES reconstructs missing CT slices without external training data. Clamped cubic interpolation still led on 10 of 18 primary tests.",
-      summaryVi: "3DGS-RES tái tạo lát cắt CT mà không cần dữ liệu huấn luyện ngoài. Nội suy bậc ba có giới hạn vẫn tốt hơn trong 10/18 kiểm định chính.",
+      summaryEn: "3DGS-RES first estimates missing CT slices using cubic interpolation. It then uses 3D Gaussian splatting to learn a correction from the observed slices of the same scan, without external training data.",
+      summaryVi: "3DGS-RES ước tính các lát cắt CT còn thiếu bằng nội suy bậc ba. Sau đó, mô hình dùng 3D Gaussian Splatting để học cách hiệu chỉnh kết quả chỉ từ các lát cắt có sẵn trong cùng ca chụp.",
       results: {
         contextEn: "PSNR on 21 held-out CT scans at 3× slice spacing",
         contextVi: "PSNR trên 21 ca CT kiểm thử độc lập ở hệ số giãn lát cắt 3×",
