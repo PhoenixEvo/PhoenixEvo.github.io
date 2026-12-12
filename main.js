@@ -70,6 +70,37 @@
 
   const translations = {
     en: {
+      "paper.figure": "View figure",
+      "orbit.featured": "Featured research",
+      "orbit.demo": "360° comparison",
+      "orbit.method": "Method overview",
+      "orbit.reduction": "Pruning",
+      "orbit.hint": "Drag the divider or use the arrow keys to compare the same camera angle.",
+      "orbit.scores": "Mip-NeRF 360 · Bicycle test views",
+      "orbit.source": "Held-out scores at 30,000 iterations. The orbit is a visual illustration.",
+      "orbit.all": "Average across 9 Mip-NeRF 360 scenes",
+      "orbit.play": "Play",
+      "orbit.pause": "Pause",
+      "orbit.restart": "Restart",
+      "orbit.full": "Fullscreen",
+      "orbit.exit": "Exit fullscreen",
+      "orbit.loading": "Loading orbit…",
+      "orbit.error": "Video unavailable. Showing the matched stills.",
+      "orbit.missing": "Comparison unavailable. Open the method overview.",
+      "orbit.slider": "Compare original 3DGS with ADP",
+      "orbit.count": "Gaussians",
+      "orbit.actual": "Actual reduction",
+      "paper.abstract": "Full abstract",
+      "paper.collapse": "Close abstract",
+      "paper.zoom": "Zoom in",
+      "paper.fit": "Fit image",
+      "paper.close": "Close viewer",
+      "paper.sample": "HRF sample",
+      "paper.original": "Original",
+      "paper.prediction": "Prediction",
+      "paper.truth": "Ground truth",
+      "paper.drag": "Drag to compare",
+      "paper.compare": "Compare with",
       "skip": "Skip to main content",
       "nav.home": "Home",
       "nav.news": "News",
@@ -88,7 +119,15 @@
       "hero.link.email": "Email",
       "hero.link.personal_email": "Personal Email",
       "hero.link.university_email": "University Email",
-      "hero.link.cv": "CV",
+      "hero.link.cv": "Download CV",
+      "hero.research": "View Research",
+      "hero.contact": "Contact Me",
+      "stats.published": "Published papers",
+      "stats.accepted": "Accepted papers",
+      "stats.preprint": "Preprints",
+      "stats.singlePreprint": "Preprint",
+      "stats.awards": "Awards",
+      "stats.projects": "Projects",
       "cv.canva_title": "General CV",
       "cv.canva_sub": "Standard Profile",
       "cv.industry_title": "Industry CV",
@@ -188,6 +227,37 @@
       "footer.updated": "Last updated:"
     },
     vi: {
+      "paper.figure": "Xem hình",
+      "orbit.featured": "Nghiên cứu nổi bật",
+      "orbit.demo": "So sánh 360°",
+      "orbit.method": "Sơ đồ phương pháp",
+      "orbit.reduction": "Cắt tỉa",
+      "orbit.hint": "Kéo thanh chia hoặc dùng phím mũi tên để so sánh cùng một góc nhìn.",
+      "orbit.scores": "Mip-NeRF 360 · Tập kiểm thử Bicycle",
+      "orbit.source": "Kết quả trên các góc nhìn kiểm thử sau 30.000 vòng lặp huấn luyện. Video chỉ dùng để minh họa.",
+      "orbit.all": "Trung bình trên 9 cảnh Mip-NeRF 360",
+      "orbit.play": "Phát",
+      "orbit.pause": "Tạm dừng",
+      "orbit.restart": "Xem lại",
+      "orbit.full": "Toàn màn hình",
+      "orbit.exit": "Thu nhỏ",
+      "orbit.loading": "Đang tải video…",
+      "orbit.error": "Không phát được video. Đang hiển thị cặp ảnh cùng góc nhìn.",
+      "orbit.missing": "Không tải được ảnh so sánh. Bạn có thể xem sơ đồ phương pháp.",
+      "orbit.slider": "So sánh 3DGS gốc với ADP",
+      "orbit.count": "Số Gaussian",
+      "orbit.actual": "Mức giảm thực tế",
+      "paper.abstract": "Xem toàn bộ tóm tắt",
+      "paper.collapse": "Thu gọn",
+      "paper.zoom": "Phóng to",
+      "paper.fit": "Vừa màn hình",
+      "paper.close": "Đóng trình xem",
+      "paper.sample": "Mẫu HRF",
+      "paper.original": "Ảnh gốc",
+      "paper.prediction": "Dự đoán",
+      "paper.truth": "Nhãn chuẩn",
+      "paper.drag": "Kéo để so sánh",
+      "paper.compare": "So sánh với",
       "skip": "Chuyển đến nội dung chính",
       "nav.home": "Trang chủ",
       "nav.news": "Tin tức",
@@ -206,7 +276,15 @@
       "hero.link.email": "Email",
       "hero.link.personal_email": "Email cá nhân",
       "hero.link.university_email": "Email trường",
-      "hero.link.cv": "CV",
+      "hero.link.cv": "Tải CV",
+      "hero.research": "Xem nghiên cứu",
+      "hero.contact": "Liên hệ",
+      "stats.published": "Bài đã công bố",
+      "stats.accepted": "Bài đã chấp nhận",
+      "stats.preprint": "Bản thảo",
+      "stats.singlePreprint": "Bản thảo",
+      "stats.awards": "Giải thưởng",
+      "stats.projects": "Dự án",
       "cv.canva_title": "CV Tổng Quan",
       "cv.canva_sub": "Hồ sơ tổng quan",
       "cv.industry_title": "CV Doanh Nghiệp",
@@ -453,39 +531,391 @@
     return fragment;
   };
 
+  const t = (key) => translations[currentLanguage][key];
+
+  const element = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  };
+
+  const resultPanel = (data) => {
+    const panel = element("div", "paper-results");
+    const context = element("div", "result-context", localized(data, "contextEn", "contextVi"));
+    const metrics = element("div", "metrics");
+    metrics.setAttribute("aria-live", "polite");
+    metrics.setAttribute("aria-atomic", "true");
+    const labels = localized(data, "labelsEn", "labelsVi");
+    const show = (index) => {
+      metrics.replaceChildren(...data.rows[index].map((value, i) => {
+        const cell = element("div");
+        cell.append(element("strong", "", value), element("span", "", labels[i]));
+        return cell;
+      }));
+    };
+    if (data.options) {
+      const label = element("label", "result-control", localized(data, "controlEn", "controlVi"));
+      const select = element("select");
+      data.options.forEach((option) => select.add(new Option(option)));
+      select.selectedIndex = data.initial ?? 0;
+      select.addEventListener("change", () => show(select.selectedIndex));
+      label.append(select);
+      panel.append(label);
+    }
+    show(data.initial ?? 0);
+    panel.append(metrics, context);
+    return panel;
+  };
+
+  const renderComparison = ({ comparison, imageSize }, poster) => {
+    const { width, height, columns, samples } = comparison;
+    const demo = element("div", "comparison");
+    const controls = element("div", "compare-controls");
+    const field = (key, options) => {
+      const label = element("label", "", t(key));
+      const select = element("select");
+      options.forEach((text) => select.add(new Option(text)));
+      label.append(select);
+      controls.append(label);
+      return select;
+    };
+    const sample = field("paper.sample", samples.map(([id]) => id));
+    const reference = field("paper.compare", [t("paper.original"), t("paper.truth")]);
+    const stage = element("div", "compare-stage");
+    stage.style.aspectRatio = width + " / " + height;
+    const left = element("canvas", "compare-left");
+    const right = element("canvas");
+    const slider = element("input");
+    slider.type = "range";
+    slider.value = "50";
+    const line = element("span", "compare-line");
+    const names = element("div", "compare-names");
+    const updateSplit = () => stage.style.setProperty("--split", slider.value + "%");
+    slider.addEventListener("input", updateSplit);
+    stage.append(right, left, line, slider);
+    demo.append(controls, stage, names, element("div", "compare-hint", t("paper.drag")));
+
+    // Read the aligned panels directly from the same poster used by the viewer.
+    const draw = () => {
+      const label = reference.value + " / " + t("paper.prediction");
+      names.replaceChildren(element("span", "", reference.value), element("span", "", t("paper.prediction")));
+      slider.setAttribute("aria-label", t("paper.drag") + " — " + label);
+      if (!poster.complete || !poster.naturalWidth) return;
+      if (poster.naturalWidth !== imageSize[0] || poster.naturalHeight !== imageSize[1]) {
+        demo.hidden = true;
+        return;
+      }
+      const y = samples[sample.selectedIndex][1];
+      [left, right].forEach((canvas, i) => {
+        const x = columns[i === 1 ? 1 : reference.selectedIndex * 2];
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(poster, x, y, width, height, 0, 0, width, height);
+      });
+    };
+    sample.addEventListener("change", draw);
+    reference.addEventListener("change", draw);
+    poster.onload = draw;
+    poster.onerror = () => { demo.hidden = true; };
+    draw();
+    return demo;
+  };
+
+  // The paper list is rebuilt when the language changes.
+  let disposeOrbit;
+  const orbitState = { rate: "50", split: 50, time: 0, method: false, playing: null };
+
+  const renderOrbit = (data, figure) => {
+    const view = document.getElementById("orbit-template").content.firstElementChild.cloneNode(true);
+    const find = (selector) => view.querySelector(selector);
+    const demo = find(".orbit-demo");
+    const player = find(".orbit-player");
+    const stage = find(".orbit-stage");
+    const canvas = find("canvas");
+    const context = canvas.getContext("2d", { alpha: false });
+    const slider = find("input");
+    const play = find("[data-play]");
+    const expand = find("[data-expand]");
+    const status = find(".orbit-status");
+    const originalLabel = find(".orbit-label");
+    const variantLabel = find("[data-variant]");
+    const state = orbitState;
+    const lifetime = new AbortController();
+    const { signal } = lifetime;
+    view.append(figure);
+    let video;
+    let poster;
+    let visible = false;
+    let failed = false;
+    let callback = null;
+    const wantsPlay = () => state.playing ?? !(reduceMotion.matches || navigator.connection?.saveData);
+    const canPlay = () => visible && !document.hidden && !state.method && wantsPlay() && !failed;
+    const full = () => document.fullscreenElement === player || player.classList.contains("expanded");
+
+    const showScores = () => {
+      const original = data.baseline;
+      const pruned = data.variants[state.rate];
+      const name = "ADP " + state.rate + "%";
+      variantLabel.textContent = name;
+      slider.setAttribute("aria-label", t("orbit.slider") + " " + state.rate + "%");
+      view.querySelectorAll("[data-rate]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.rate === state.rate));
+      });
+      const count = (n) => n.toLocaleString(currentLanguage);
+      const percent = (100 * (1 - pruned.count / original.count)).toFixed(4) + "%";
+      const values = [
+        ["", "Original 3DGS", name],
+        [t("orbit.count"), count(original.count), count(pruned.count)],
+        [t("orbit.actual"), "0%", percent],
+        ["PSNR (dB)", original.psnr.toFixed(4), pruned.psnr.toFixed(4)],
+        ["SSIM", original.ssim.toFixed(4), pruned.ssim.toFixed(4)],
+        ["LPIPS", original.lpips.toFixed(4), pruned.lpips.toFixed(4)]
+      ];
+      find(".orbit-values").replaceChildren(...values.map(([label, a, b]) => {
+        const column = element("div");
+        column.append(element("span", "", label), element("span", "", a), element("strong", "", b));
+        return column;
+      }));
+    };
+
+    // Each source frame contains two complete 16:9 views, baseline first.
+    const draw = () => {
+      const source = !failed && video?.readyState >= 2 ? video : poster;
+      if (!source) return;
+      const width = (source.videoWidth || source.naturalWidth) / 2;
+      const height = source.videoHeight || source.naturalHeight;
+      if (!width || !height) return;
+      const split = Math.round(width * state.split / 100);
+      if (canvas.width !== width) {
+        canvas.width = width;
+        canvas.height = height;
+      }
+      if (split) context.drawImage(source, 0, 0, split, height, 0, 0, split, height);
+      if (split < width) {
+        context.drawImage(source, width + split, 0, width - split, height, split, 0, width - split, height);
+      }
+    };
+    const updateSplit = () => {
+      state.split = Number(slider.value);
+      stage.style.setProperty("--split", slider.value + "%");
+      const divider = stage.clientWidth * state.split / 100;
+      originalLabel.style.visibility = divider < originalLabel.offsetWidth + 18 ? "hidden" : "";
+      variantLabel.style.visibility = stage.clientWidth - divider < variantLabel.offsetWidth + 18 ? "hidden" : "";
+      draw();
+    };
+    slider.value = state.split;
+    slider.oninput = updateSplit;
+    updateSplit();
+
+    const stopDrawing = () => {
+      if (callback === null) return;
+      if (video.cancelVideoFrameCallback) video.cancelVideoFrameCallback(callback);
+      else cancelAnimationFrame(callback);
+      callback = null;
+    };
+    const tick = () => {
+      callback = null;
+      draw();
+      if (video.paused || !canPlay()) return;
+      callback = video.requestVideoFrameCallback
+        ? video.requestVideoFrameCallback(tick)
+        : requestAnimationFrame(tick);
+    };
+    const release = () => {
+      if (!video) return;
+      stopDrawing();
+      if (video.readyState >= 2 && !video.seeking) state.time = video.currentTime;
+      video.onplaying = video.onloadedmetadata = video.onseeked = video.onerror = null;
+      video.onloadeddata = video.onwaiting = video.onpause = null;
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      video = null;
+    };
+
+    const load = () => {
+      const path = data.prefix + state.rate;
+      if (!poster) {
+        poster = new Image();
+        poster.onload = draw;
+        poster.onerror = () => {
+          if (!video || failed) status.textContent = t("orbit.missing");
+        };
+        poster.src = path + "-poster.webp";
+      }
+      // A paused comparison still needs the matching frame after a rate change.
+      // A first visit with reduced motion or data saving only needs the poster.
+      if (video || failed || (!canPlay() && !state.time)) return;
+      const clip = document.createElement("video");
+      video = clip;
+      clip.muted = clip.loop = clip.playsInline = true;
+      clip.preload = "auto";
+      clip.onloadedmetadata = () => {
+        if (state.time > 0) clip.currentTime = state.time % clip.duration;
+      };
+      clip.onloadeddata = clip.onseeked = () => {
+        if (!clip.seeking) {
+          status.textContent = "";
+          draw();
+        }
+      };
+      clip.onwaiting = () => { status.textContent = t("orbit.loading"); };
+      clip.onplaying = () => {
+        status.textContent = "";
+        stopDrawing();
+        tick();
+      };
+      clip.onpause = () => {
+        stopDrawing();
+        draw();
+      };
+      clip.onerror = () => {
+        failed = true;
+        stopDrawing();
+        draw();
+        status.textContent = t(poster.complete && !poster.naturalWidth ? "orbit.missing" : "orbit.error");
+        play.textContent = t("orbit.play");
+      };
+      const mobile = matchMedia("(max-width: 820px)").matches || navigator.connection?.saveData;
+      clip.src = path + (mobile ? "-mobile.mp4" : ".mp4");
+    };
+
+    const sync = () => {
+      if (visible && !state.method && !document.hidden) load();
+      play.textContent = t(wantsPlay() && !failed ? "orbit.pause" : "orbit.play");
+      if (!canPlay()) {
+        video?.pause();
+        stopDrawing();
+        if (!failed) status.textContent = video && video.readyState < 2 ? t("orbit.loading") : "";
+        return;
+      }
+      if (!video.paused) return;
+      const current = video;
+      if (current.readyState < 2) status.textContent = t("orbit.loading");
+      current.play().catch((error) => {
+        if (current !== video || failed || error.name === "AbortError") return;
+        state.playing = false;
+        play.textContent = t("orbit.play");
+        status.textContent = "";
+      });
+    };
+    const setMethod = (method) => {
+      state.method = method;
+      demo.hidden = method;
+      figure.hidden = !method;
+      find("[data-demo]").setAttribute("aria-pressed", String(!method));
+      find("[data-method]").setAttribute("aria-pressed", String(method));
+      sync();
+    };
+    find("[data-method]").onclick = () => setMethod(true);
+    find("[data-demo]").onclick = () => setMethod(false);
+    view.querySelectorAll("[data-rate]").forEach((button) => {
+      button.onclick = () => {
+        if (button.dataset.rate === state.rate) return;
+        release();
+        state.rate = button.dataset.rate;
+        failed = false;
+        poster = null;
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        showScores();
+        sync();
+      };
+    });
+    play.onclick = () => {
+      state.playing = failed || !wantsPlay();
+      if (failed) {
+        release();
+        failed = false;
+      }
+      sync();
+    };
+    find("[data-restart]").onclick = () => {
+      state.time = 0;
+      if (video) video.currentTime = 0;
+      if (failed) play.click();
+      else {
+        state.playing = true;
+        sync();
+      }
+    };
+    const labelFull = () => { expand.textContent = t(full() ? "orbit.exit" : "orbit.full"); };
+    const toggleExpanded = () => {
+      document.body.classList.toggle("orbit-open", player.classList.toggle("expanded"));
+      labelFull();
+    };
+    expand.onclick = async () => {
+      if (document.fullscreenElement === player) await document.exitFullscreen();
+      else if (!full() && document.fullscreenEnabled) {
+        try { await player.requestFullscreen(); }
+        catch { toggleExpanded(); }
+      } else toggleExpanded();
+    };
+    document.addEventListener("fullscreenchange", labelFull, { signal });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && player.classList.contains("expanded")) toggleExpanded();
+    }, { signal });
+    document.addEventListener("visibilitychange", sync, { signal });
+    reduceMotion.addEventListener("change", sync, { signal });
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(stage);
+    const resize = new ResizeObserver(updateSplit);
+    resize.observe(stage);
+    labelFull();
+    showScores();
+    setMethod(state.method);
+    disposeOrbit = () => {
+      observer.disconnect();
+      resize.disconnect();
+      lifetime.abort();
+      if (player.classList.contains("expanded")) toggleExpanded();
+      release();
+      poster = null;
+    };
+    return view;
+  };
+
   const renderPapers = () => {
     if (!paperList) return;
 
+    disposeOrbit?.();
     paperList.innerHTML = "";
 
     siteData.papers.forEach((item) => {
       const article = document.createElement("article");
-      article.className = "paper";
-
-      const thumb = document.createElement("a");
-      thumb.className = "paper-thumb";
-      thumb.href = item.links.code || item.links.pdf || "#";
-      thumb.target = "_blank";
-      thumb.rel = "noopener";
-      thumb.setAttribute("aria-label", item.codeAriaLabel);
+      article.className = "paper reveal";
+      const title = localized(item, "titleEn", "titleVi");
+      const media = element("div", "paper-media");
+      const thumb = element("button", "paper-thumb");
+      thumb.type = "button";
+      thumb.setAttribute("aria-label", t("paper.figure") + " — " + title);
+      thumb.setAttribute("aria-haspopup", "dialog");
+      thumb.addEventListener("click", () => openPaperFigure(item, thumb));
 
       const image = document.createElement("img");
       image.src = item.image;
       image.alt = item.imageAlt;
-      image.width = 320;
-      image.height = 240;
+      [image.width, image.height] = item.imageSize ?? [320, 240];
       image.loading = "lazy";
-      thumb.append(image);
+      thumb.append(image, element("span", "figure-label", t("paper.figure")));
+      media.append(thumb);
+      if (item.comparison) {
+        thumb.classList.add("poster-thumb");
+        media.prepend(renderComparison(item, image));
+      }
 
       const content = document.createElement("div");
       content.className = "paper-content";
 
       const heading = document.createElement("h3");
       const titleLink = document.createElement("a");
-      titleLink.href = item.links.code || item.links.pdf || "#";
+      titleLink.href = item.links.pdf || item.links.code;
       titleLink.target = "_blank";
       titleLink.rel = "noopener";
-      titleLink.textContent = localized(item, "titleEn", "titleVi");
+      titleLink.textContent = title;
       heading.append(titleLink);
 
       const authors = document.createElement("p");
@@ -506,21 +936,23 @@
       venueText.textContent = localized(item, "venueEn", "venueVi");
       venue.append(venueText);
 
+      const badges = element("div", "paper-badges");
       if (item.hasBadge && item.badgeKey) {
-        venue.append(document.createTextNode(" "));
         const badge = document.createElement("span");
         badge.className = "badge";
         badge.dataset.i18n = item.badgeKey;
         badge.textContent = translations[currentLanguage][item.badgeKey];
-        venue.append(badge);
+        badges.append(badge);
       }
 
       const statusBadge = document.createElement("span");
       statusBadge.className = `paper-status paper-status--${item.status}`;
       statusBadge.textContent = STATUS_LABELS[currentLanguage][item.status];
 
-      const description = document.createElement("p");
-      description.textContent = localized(item, "descEn", "descVi");
+      badges.append(statusBadge);
+      const description = element("p", "paper-summary", item.summaryEn
+        ? localized(item, "summaryEn", "summaryVi")
+        : localized(item, "descEn", "descVi"));
 
       const links = document.createElement("div");
       links.className = "inline-links";
@@ -531,15 +963,6 @@
         pdf.target = "_blank";
         pdf.rel = "noopener";
         pdf.textContent = "PDF";
-        links.append(pdf);
-      } else {
-        const pdf = document.createElement("a");
-        pdf.href = "#";
-        pdf.className = "pdf-placeholder";
-        pdf.dataset.pdfPlaceholder = "true";
-        pdf.setAttribute("aria-disabled", "true");
-        pdf.title = "Coming soon";
-        pdf.innerHTML = '<i data-lucide="lock" aria-hidden="true"></i>PDF';
         links.append(pdf);
       }
 
@@ -563,7 +986,11 @@
         links.append(presBtn);
       }
 
-      content.append(heading, authors, venue, statusBadge);
+      if (item.orbit) {
+        article.classList.add("paper-featured");
+        badges.prepend(element("span", "featured-label", t("orbit.featured")));
+      }
+      content.append(badges, heading, authors, venue);
 
       if (item.detailId) {
         const awardContainer = document.createElement("p");
@@ -579,8 +1006,27 @@
         content.append(awardContainer);
       }
 
+      if (!item.comparison) {
+        article.classList.add("paper-wide");
+        content.append(item.orbit ? renderOrbit(item.orbit, media) : media);
+      }
+      if (item.orbit) {
+        const aggregate = element("details", "paper-abstract aggregate");
+        aggregate.append(element("summary", "", t("orbit.all")), resultPanel(item.results));
+        content.append(aggregate);
+      } else if (item.results) content.append(resultPanel(item.results));
       content.append(description, links);
-      article.append(thumb, content);
+      if (item.summaryEn) {
+        const abstract = element("details", "paper-abstract");
+        const summary = element("summary", "", t("paper.abstract"));
+        abstract.append(summary, element("p", "", localized(item, "descEn", "descVi")));
+        abstract.addEventListener("toggle", () => {
+          summary.textContent = t(abstract.open ? "paper.collapse" : "paper.abstract");
+        });
+        content.append(abstract);
+      }
+      if (item.comparison) article.append(media);
+      article.append(content);
       paperList.append(article);
     });
 
@@ -807,10 +1253,49 @@
     initCertCarousel();
   };
 
+  const initStats = () => {
+    const stats = document.querySelector("[data-stats]");
+    const counts = {
+      published: siteData.papers.filter((p) => p.status === "published").length,
+      accepted: siteData.papers.filter((p) => p.status === "accepted").length,
+      preprint: siteData.papers.filter((p) => p.status === "preprint").length,
+      projects: siteData.projects.length,
+      awards: siteData.awards.length
+    };
+    const counters = [];
+    Object.entries(counts).forEach(([key, total]) => {
+      if (!total) return;
+      const link = element("a");
+      link.href = ["projects", "awards"].includes(key) ? "#" + key : "#research";
+      const count = element("strong", "", total);
+      const label = element("span");
+      label.dataset.i18n = key === "preprint" && total === 1 ? "stats.singlePreprint" : "stats." + key;
+      link.append(count, label);
+      stats.append(link);
+      counters.push({ count, total });
+    });
+    if (reduceMotion.matches || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      const start = performance.now();
+      const tick = (now) => {
+        const progress = reduceMotion.matches ? 1 : Math.min(1, Math.max(0, now - start) / 800);
+        counters.forEach(({ count, total }) => {
+          count.textContent = Math.round(total * (1 - (1 - progress) ** 3));
+        });
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      tick(start);
+    });
+    observer.observe(stats);
+  };
+
   const applyLanguage = (language) => {
     localStorage.setItem("lang", language);
     currentLanguage = language;
     root.setAttribute("lang", language);
+    labelThemeToggle();
 
     renderNews();
     renderAwards();
@@ -818,6 +1303,8 @@
     renderProjects();
     renderExperiences(language);
     renderGallery();
+    setupRevealObserver();
+    scheduleActiveSectionUpdate();
 
     document.querySelectorAll("[data-i18n]").forEach((element) => {
       const key = element.dataset.i18n;
@@ -847,14 +1334,15 @@
       renderDetailModal(activeDetailId);
     }
 
-    if (lightbox && !lightbox.hidden) {
+    lightbox.querySelector(".lightbox__close").setAttribute("aria-label", t("paper.close"));
+    if (!lightbox.hidden && !lightbox.classList.contains("paper-viewer")) {
       renderLightbox(activeGalleryIndex);
     }
   };
 
   const getFocusableElements = (container) => Array.from(container.querySelectorAll(
     'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-  )).filter((element) => element.offsetParent !== null || element === container);
+  )).filter((element) => element.getClientRects().length > 0);
 
   const renderDetailModal = (detailId) => {
     const item = detailContent[detailId];
@@ -939,6 +1427,43 @@
     previousFocus?.focus?.();
   };
 
+  const zoom = lightbox.querySelector("[data-zoom]");
+  const viewport = lightbox.querySelector(".lightbox__viewport");
+  const viewerImage = lightbox.querySelector("[data-lightbox-image]");
+  let viewerTrigger = null;
+
+  const setZoom = (enabled) => {
+    viewport.classList.toggle("zoomed", enabled);
+    zoom.textContent = t(enabled ? "paper.fit" : "paper.zoom");
+    zoom.setAttribute("aria-pressed", String(enabled));
+    if (enabled) {
+      viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
+      viewport.scrollTop = (viewport.scrollHeight - viewport.clientHeight) / 2;
+    }
+  };
+
+  const toggleZoom = () => setZoom(!viewport.classList.contains("zoomed"));
+  zoom.addEventListener("click", toggleZoom);
+  viewerImage.addEventListener("click", () => {
+    if (lightbox.classList.contains("paper-viewer")) toggleZoom();
+  });
+
+  const openPaperFigure = (item, trigger) => {
+    viewerTrigger = trigger;
+    const box = trigger.getBoundingClientRect();
+    lightbox.style.setProperty("--origin-x", (box.left + box.width / 2 - innerWidth / 2) + "px");
+    lightbox.style.setProperty("--origin-y", (box.top + box.height / 2 - innerHeight / 2) + "px");
+    viewerImage.src = item.image;
+    viewerImage.alt = item.imageAlt;
+    lightbox.querySelector("[data-lightbox-caption]").textContent = localized(item, "titleEn", "titleVi");
+    lightbox.classList.add("paper-viewer");
+    zoom.hidden = false;
+    setZoom(false);
+    lightbox.hidden = false;
+    document.body.classList.add("lightbox-open");
+    zoom.focus({ preventScroll: true });
+  };
+
   const renderLightbox = (index) => {
     const item = galleryItems[index];
     if (!item || !lightbox) return;
@@ -954,7 +1479,7 @@
 
   const openLightbox = (index) => {
     if (!lightbox || !galleryItems[index]) return;
-    previousFocus = document.activeElement;
+    viewerTrigger = document.activeElement;
     activeGalleryIndex = index;
     renderLightbox(index);
     lightbox.hidden = false;
@@ -965,12 +1490,16 @@
   const closeLightbox = () => {
     if (!lightbox || lightbox.hidden) return;
     lightbox.hidden = true;
+    lightbox.classList.remove("paper-viewer");
+    zoom.hidden = true;
+    setZoom(false);
     lightbox.dispatchEvent(new Event("lightbox:closed"));
     document.body.classList.remove("lightbox-open");
-    previousFocus?.focus?.();
+    viewerTrigger?.focus({ preventScroll: true });
   };
 
   const moveLightbox = (direction) => {
+    if (lightbox.classList.contains("paper-viewer")) return;
     const nextIndex = (activeGalleryIndex + direction + galleryItems.length) % galleryItems.length;
     activeGalleryIndex = nextIndex;
     renderLightbox(nextIndex);
@@ -1093,24 +1622,73 @@
     }
   };
 
+  const portrait = document.querySelector(".hero-portrait");
+  const portraitArt = portrait.querySelector(".avatar-art");
+  const motes = portraitArt.querySelector(".avatar-motes");
+
+  // Place the lights outside the portrait, in the same coordinate system as the rings.
+  for (let i = 0; i < 32; i++) {
+    const angle = i * 2.4;
+    const radius = 156 + i * 59 % 63;
+    const mote = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    mote.setAttribute("cx", 260 + Math.round(Math.cos(angle) * radius));
+    mote.setAttribute("cy", 230 + Math.round(Math.sin(angle) * radius * .95));
+    mote.setAttribute("r", 1 + i % 3 * .5);
+    mote.style.setProperty("--drift", i % 2 ? "12px" : "-12px");
+    mote.style.setProperty("--life", (2.4 + i % 5 * .6) + "s");
+    mote.style.setProperty("--delay", -i % 9 * .51 + "s");
+    motes.append(mote);
+  }
+
+  portrait.addEventListener("pointermove", (event) => {
+    if (reduceMotion.matches || event.pointerType !== "mouse") return;
+    const box = portrait.getBoundingClientRect();
+    portraitArt.style.setProperty("--offset-x", ((event.clientX - box.left) / box.width - .5) * 5 + "px");
+    portraitArt.style.setProperty("--offset-y", ((event.clientY - box.top) / box.height - .5) * 5 + "px");
+  });
+
+  const videos = document.querySelectorAll(".hero-video-bg video");
+  videos.forEach((video) => {
+    video.addEventListener("loadeddata", () => video.classList.add("ready"));
+    video.addEventListener("error", () => video.classList.remove("ready"));
+  });
+  let heroVisible = false;
+  const syncBackground = () => {
+    portraitArt.classList.toggle("paused", !heroVisible || document.hidden);
+    videos.forEach((video) => {
+      const selected = video.classList.contains("hero-video--" + activeTheme);
+      if (!selected || !heroVisible || document.hidden || reduceMotion.matches) {
+        video.pause();
+      } else {
+        video.play().catch(() => {});
+      }
+    });
+  };
+
+  const labelThemeToggle = () => {
+    const dark = activeTheme === "dark";
+    const label = currentLanguage === "vi"
+      ? (dark ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối")
+      : (dark ? "Switch to light mode" : "Switch to dark mode");
+    themeToggle.setAttribute("aria-label", label);
+  };
+
   const applyTheme = (theme) => {
+    if (heroVisible && !reduceMotion.matches && activeTheme !== theme) {
+      motes.animate([
+        { opacity: 0, transform: "scale(.85)" },
+        { opacity: 1, offset: .4 },
+        { opacity: 0, transform: "scale(1.18)" }
+      ], { duration: 900, easing: "ease-out" });
+    }
     localStorage.setItem("theme", theme);
     activeTheme = theme;
     root.dataset.theme = theme;
-    const videoDark = document.querySelector(".hero-video--dark");
-    const videoLight = document.querySelector(".hero-video--light");
-
-    if (activeTheme === "dark") {
-      if (videoDark) { videoDark.preload = "auto"; videoDark.load(); videoDark.play().catch(() => {}); }
-      if (videoLight) { videoLight.pause(); videoLight.preload = "none"; }
-    } else {
-      if (videoLight) { videoLight.preload = "auto"; videoLight.load(); videoLight.play().catch(() => {}); }
-      if (videoDark) { videoDark.pause(); videoDark.preload = "none"; }
-    }
+    syncBackground();
+    document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0b1016" : "#f8f7f4";
 
     if (themeToggle) {
-      const nextTheme = theme === "dark" ? "light" : "dark";
-      themeToggle.setAttribute("aria-label", `Switch to ${nextTheme} mode`);
+      labelThemeToggle();
       themeToggle.innerHTML = `<i data-lucide="${iconNameForTheme(theme)}" aria-hidden="true"></i>`;
       refreshIcons();
     }
@@ -1143,16 +1721,27 @@
 
   const setScrolledState = () => {
     if (header) {
-      header.classList.toggle("scrolled", window.scrollY > 60);
+      const distance = root.scrollHeight - window.innerHeight;
+      const ratio = distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0;
+      header.style.setProperty("--progress", ratio);
+      if (scrollY > 60) header.classList.add("scrolled");
+      else if (scrollY < 40) header.classList.remove("scrolled");
     }
   };
 
+  const positionIndicator = (link) => {
+    navMenu.style.setProperty("--active-left", link.offsetLeft + "px");
+    navMenu.style.setProperty("--active-width", link.offsetWidth + "px");
+  };
+
   const setActiveLink = (id) => {
+    if (navMenu.querySelector(".active")?.hash === "#" + id) return;
     navLinks.forEach((link) => {
       const isActive = link.getAttribute("href") === `#${id}`;
       link.classList.toggle("active", isActive);
       if (isActive) {
-        link.setAttribute("aria-current", "page");
+        link.setAttribute("aria-current", "location");
+        positionIndicator(link);
       } else {
         link.removeAttribute("aria-current");
       }
@@ -1163,13 +1752,14 @@
     if (!trackedSections.length) return;
 
     const headerOffset = header?.offsetHeight || 64;
-    const activationPoint = window.scrollY + headerOffset + 64;
+    const activationPoint = window.scrollY + headerOffset + 48;
     const activeItem = trackedSections.reduce((current, item) => {
       const sectionTop = item.section.getBoundingClientRect().top + window.scrollY;
       return sectionTop <= activationPoint ? item : current;
     }, trackedSections[0]);
 
-    setActiveLink(activeItem.navId);
+    const atBottom = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+    setActiveLink(atBottom ? "contact" : activeItem.navId);
   };
 
   const scheduleActiveSectionUpdate = () => {
@@ -1177,6 +1767,7 @@
 
     activeSectionFrame = window.requestAnimationFrame(() => {
       activeSectionFrame = null;
+      setScrolledState();
       updateActiveSection();
     });
   };
@@ -1191,639 +1782,98 @@
   };
 
   const setupRevealObserver = () => {
-    const revealItems = Array.from(document.querySelectorAll(".reveal"));
-
-    if (!revealItems.length) return;
-
-    if (revealObserver) {
-      revealObserver.disconnect();
-    }
-
-    if (reduceMotion.matches) {
-      revealItems.forEach((item) => item.classList.add("visible"));
+    revealObserver?.disconnect();
+    const items = document.querySelectorAll(
+      ".reveal, .news-list, .experience-card, .table-wrap, .education-item, .skills-grid"
+    );
+    if (reduceMotion.matches || !window.IntersectionObserver) {
+      items.forEach((item) => item.classList.remove("pending"));
       return;
     }
-
-    revealItems.forEach((item, index) => {
-      if (item.closest(".project-grid")) {
-        item.style.transitionDelay = `${(index % 4) * 100}ms`;
-      }
-    });
-
     revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        target.classList.remove("pending");
+        target.classList.add("revealed");
+        observer.unobserve(target);
       });
-    }, {
-      threshold: 0.15
     });
-
-    revealItems.forEach((item) => revealObserver.observe(item));
-
-    setTimeout(() => {
-      document.querySelectorAll(".reveal:not(.visible)").forEach((el) => el.classList.add("visible"));
-    }, 3000);
+    items.forEach((item) => {
+      if (item.classList.contains("revealed")) return;
+      item.classList.add("pending");
+      revealObserver.observe(item);
+    });
   };
-
-  /*
-  // Disabled — replaced by Gaussian Splat renderer
-  const initStarryCanvas = () => {
-    const canvas = document.getElementById("starry-canvas");
-    if (!canvas) return;
-
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    // Retrieve the modular simplex-noise createNoise2D from our declared exports
-    const cjsExports = window.exports || (typeof exports !== "undefined" ? exports : null);
-    if (!cjsExports || !cjsExports.createNoise2D) {
-      console.warn("simplex-noise createNoise2D not found on exports.");
-      return;
-    }
-
-    const noise2D = cjsExports.createNoise2D();
-
-    let width = 0;
-    let height = 0;
-    let starsList = [];
-    let particles = [];
-
-    const colors = {
-      dark: {
-        blues: [
-          { r: 10, g: 22, b: 40 },   // #0a1628
-          { r: 13, g: 43, b: 78 },   // #0d2b4e
-          { r: 26, g: 74, b: 122 },  // #1a4a7a
-          { r: 46, g: 109, b: 164 }, // #2e6da4
-          { r: 74, g: 144, b: 217 }  // #4a90d9
-        ],
-        yellows: [
-          { r: 245, g: 200, b: 66 }, // #f5c842
-          { r: 232, g: 160, b: 32 }, // #e8a020
-          { r: 255, g: 244, b: 194 } // #fff4c2
-        ]
-      },
-      light: {
-        blues: [
-          { r: 133, g: 163, b: 201 }, // washed-out blues
-          { r: 169, g: 194, b: 224 },
-          { r: 110, g: 133, b: 160 },
-          { r: 184, g: 209, b: 242 },
-          { r: 90, g: 115, b: 142 }
-        ],
-        yellows: [
-          { r: 255, g: 248, b: 212 }, // pale gold / cream
-          { r: 223, g: 186, b: 107 },
-          { r: 242, g: 209, b: 128 }
-        ]
-      }
-    };
-
-    const starColorMap = {
-      "#ffffff": { r: 255, g: 255, b: 255 },
-      "#fff9d6": { r: 255, g: 249, b: 214 },
-      "#c8e0ff": { r: 200, g: 224, b: 255 }
-    };
-
-    const starColors = ["#ffffff", "#fff9d6", "#c8e0ff"];
-
-    const generateStars = () => {
-      const arr = [];
-      for (let i = 0; i < 80; i++) {
-        arr.push({
-          x: Math.random(),
-          y: Math.random(),
-          radius: 1 + Math.random() * 2,
-          color: starColors[Math.floor(Math.random() * starColors.length)]
-        });
-      }
-      return arr;
-    };
-
-    const generateParticles = () => {
-      particles = [];
-      const numParticles = 600;
-      for (let i = 0; i < numParticles; i++) {
-        const isBlue = Math.random() < 0.8;
-        let darkRgb, lightRgb;
-        if (isBlue) {
-          const idx = Math.floor(Math.random() * colors.dark.blues.length);
-          darkRgb = colors.dark.blues[idx];
-          lightRgb = colors.light.blues[idx];
-        } else {
-          const idx = Math.floor(Math.random() * colors.dark.yellows.length);
-          darkRgb = colors.dark.yellows[idx];
-          lightRgb = colors.light.yellows[idx];
-        }
-
-        particles.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          speed: 0.3 + Math.random() * 0.5,
-          size: 1.2 + Math.random() * 1.5,
-          opacity: 0.45 + Math.random() * 0.55,
-          trailLength: Math.floor(8 + Math.random() * 7),
-          history: [],
-          darkRgb,
-          lightRgb
-        });
-      }
-    };
-
-    const drawStar = (star) => {
-      const px = star.x * width;
-      const py = star.y * height;
-      const rgb = starColorMap[star.color];
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      const opScale = isDark ? 0.85 : 0.25;
-
-      // Circle 3 (outer glow)
-      ctx.fillStyle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${0.15 * opScale})`;
-      ctx.beginPath();
-      ctx.arc(px, py, star.radius + 3, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Circle 2 (inner glow)
-      ctx.fillStyle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${0.4 * opScale})`;
-      ctx.beginPath();
-      ctx.arc(px, py, star.radius + 1.5, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Circle 1 (core)
-      ctx.fillStyle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${1.0 * opScale})`;
-      ctx.beginPath();
-      ctx.arc(px, py, star.radius, 0, Math.PI * 2);
-      ctx.fill();
-    };
-
-    const resizeCanvas = () => {
-      const parent = canvas.parentElement;
-      if (!parent) return;
-      const rect = parent.getBoundingClientRect();
-      width = rect.width;
-      height = rect.height;
-      canvas.width = width;
-      canvas.height = height;
-
-      starsList = generateStars();
-      generateParticles();
-
-      if (reduceMotion.matches) {
-        drawStatic();
-      }
-    };
-
-    let isHeroVisible = true;
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        isHeroVisible = entry.isIntersecting;
-      });
-    }, { threshold: 0 });
-
-    const parent = canvas.parentElement;
-    if (parent) {
-      observer.observe(parent);
-    }
-
-    const drawStatic = () => {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      canvas.style.opacity = isDark ? "0.85" : "0.25";
-
-      ctx.clearRect(0, 0, width, height);
-      starsList.forEach(drawStar);
-    };
-
-    let lastFrameTime = 0;
-    const fpsInterval = 1000 / 30;
-
-    const animate = (timestamp) => {
-      if (reduceMotion.matches) {
-        return;
-      }
-
-      requestAnimationFrame(animate);
-
-      if (!isHeroVisible || document.hidden || document.visibilityState === "hidden") {
-        return;
-      }
-
-      const elapsed = timestamp - lastFrameTime;
-      if (elapsed < fpsInterval) {
-        return;
-      }
-      lastFrameTime = timestamp - (elapsed % fpsInterval);
-
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      canvas.style.opacity = isDark ? "0.85" : "0.25";
-
-      ctx.clearRect(0, 0, width, height);
-
-      // 1. Render static stars
-      starsList.forEach(drawStar);
-
-      // 2. Render particle flow
-      const noiseScale = 0.003;
-      const timeOffset = timestamp * 0.00008;
-
-      const v1 = { x: 0.25 * width, y: 0.35 * height, dir: -1 };
-      const v2 = { x: 0.75 * width, y: 0.60 * height, dir: 1 };
-
-      ctx.lineCap = "round";
-
-      particles.forEach((p) => {
-        p.history.push({ x: p.x, y: p.y });
-        if (p.history.length > p.trailLength) {
-          p.history.shift();
-        }
-
-        const noiseVal = noise2D(p.x * noiseScale, p.y * noiseScale + timeOffset);
-        const noiseAngle = noiseVal * Math.PI * 2;
-
-        const dx1 = p.x - v1.x;
-        const dy1 = p.y - v1.y;
-        const dist1 = Math.hypot(dx1, dy1) + 0.1;
-        const inf1 = Math.exp(-dist1 / 180);
-        const angle1 = Math.atan2(dy1, dx1) - Math.PI / 2;
-
-        const dx2 = p.x - v2.x;
-        const dy2 = p.y - v2.y;
-        const dist2 = Math.hypot(dx2, dy2) + 0.1;
-        const inf2 = Math.exp(-dist2 / 180);
-        const angle2 = Math.atan2(dy2, dx2) + Math.PI / 2;
-
-        let nx = Math.cos(noiseAngle);
-        let ny = Math.sin(noiseAngle);
-
-        nx += Math.cos(angle1) * inf1 * 1.5;
-        ny += Math.sin(angle1) * inf1 * 1.5;
-
-        nx += Math.cos(angle2) * inf2 * 1.5;
-        ny += Math.sin(angle2) * inf2 * 1.5;
-
-        const angle = Math.atan2(ny, nx);
-
-        const vx = Math.cos(angle) * p.speed;
-        const vy = Math.sin(angle) * p.speed;
-
-        p.x += vx;
-        p.y += vy;
-
-        if (p.x < 0) p.x += width;
-        if (p.x > width) p.x -= width;
-        if (p.y < 0) p.y += height;
-        if (p.y > height) p.y -= height;
-
-        const rgb = isDark ? p.darkRgb : p.lightRgb;
-        const history = p.history;
-        if (history.length >= 2) {
-          for (let i = 1; i < history.length; i++) {
-            const p1 = history[i - 1];
-            const p2 = history[i];
-
-            if (Math.abs(p1.x - p2.x) > width * 0.5 || Math.abs(p1.y - p2.y) > height * 0.5) {
-              continue;
-            }
-
-            const opacityRatio = i / (history.length - 1);
-            const op = p.opacity * opacityRatio;
-
-            ctx.strokeStyle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${op})`;
-            ctx.lineWidth = p.size * (0.3 + 0.7 * opacityRatio);
-            ctx.beginPath();
-            ctx.moveTo(p1.x, p1.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.stroke();
-          }
-        }
-      });
-    };
-
-    const themeObserver = new MutationObserver(() => {
-      if (reduceMotion.matches) {
-        drawStatic();
-      }
-    });
-    themeObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"]
-    });
-
-    reduceMotion.addEventListener("change", () => {
-      if (reduceMotion.matches) {
-        drawStatic();
-      } else {
-        lastFrameTime = performance.now();
-        requestAnimationFrame(animate);
-      }
-    });
-
-    let resizeTimeout;
-    const handleResize = () => {
-      clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(() => {
-        resizeCanvas();
-      }, 200);
-    };
-
-    window.addEventListener("resize", handleResize);
-    resizeCanvas();
-
-    if (!reduceMotion.matches) {
-      requestAnimationFrame(animate);
-    }
-  };
-  */
 
   const initStarryCanvas = () => {
     const canvas = document.getElementById("starry-canvas");
-    if (!canvas) return;
-
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-
-    let width = 0;
-    let height = 0;
-    let splats = [];
-
-    const colors = {
-      blues: [
-        { r: 74, g: 144, b: 217 },  // #4a90d9
-        { r: 46, g: 109, b: 164 },  // #2e6da4
-        { r: 26, g: 74, b: 122 },   // #1a4a7a
-        { r: 107, g: 174, b: 214 }  // #6baed6
-      ],
-      lightBlues: [
-        { r: 179, g: 212, b: 252 },
-        { r: 208, g: 225, b: 253 },
-        { r: 162, g: 196, b: 232 },
-        { r: 225, g: 239, b: 252 }
-      ],
-      teals: [
-        { r: 56, g: 178, b: 172 },  // #38b2ac
-        { r: 77, g: 208, b: 196 },  // #4dd0c4
-        { r: 44, g: 158, b: 152 }   // #2c9e98
-      ],
-      accents: [
-        { r: 245, g: 200, b: 66 },  // #f5c842
-        { r: 232, g: 160, b: 32 }   // #e8a020
-      ],
-      neutral: [
-        { r: 200, g: 223, b: 245 }, // #c8dff5
-        { r: 232, g: 244, b: 253 }  // #e8f4fd
-      ]
-    };
-
-    const createSplat = (rx, ry) => {
-      const r = Math.random();
-      let darkColor, lightColor;
-      if (r < 0.50) {
-        const idx = Math.floor(Math.random() * colors.blues.length);
-        darkColor = colors.blues[idx];
-        lightColor = colors.lightBlues[idx];
-      } else if (r < 0.75) {
-        const idx = Math.floor(Math.random() * colors.teals.length);
-        darkColor = lightColor = colors.teals[idx];
-      } else if (r < 0.90) {
-        const idx = Math.floor(Math.random() * colors.accents.length);
-        darkColor = lightColor = colors.accents[idx];
-      } else {
-        const idx = Math.floor(Math.random() * colors.neutral.length);
-        darkColor = lightColor = colors.neutral[idx];
+    // A static layer lets CSS fade the sky without a continuous render loop.
+    new ResizeObserver(() => {
+      const scale = Math.min(window.devicePixelRatio, 2);
+      canvas.width = canvas.clientWidth * scale;
+      canvas.height = canvas.clientHeight * scale;
+      for (let i = 0; i < canvas.clientWidth / 9; i++) {
+        ctx.beginPath();
+        ctx.fillStyle = "rgba(230, 255, 255," + (0.25 + Math.random() * 0.6) + ")";
+        ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height * 0.75,
+          (0.4 + Math.random() * 0.8) * scale, 0, Math.PI * 2);
+        ctx.fill();
       }
+    }).observe(canvas);
+  };
 
-      const speed = 0.08 + Math.random() * 0.12;
-      const angle = Math.random() * Math.PI * 2;
-      const vx = Math.cos(angle) * speed;
-      const vy = Math.sin(angle) * speed;
-
-      const vRotation = (0.001 + Math.random() * 0.002) * (Math.random() < 0.5 ? 1 : -1);
-
-      return {
-        rx, ry,
-        x: rx * width,
-        y: ry * height,
-        vx, vy,
-        rotation: Math.random() * Math.PI * 2,
-        vRotation,
-        scaleX: 18 + Math.random() * 37,
-        scaleY: 8 + Math.random() * 20,
-        baseOpacity: Math.random(),
-        pulsePhase: Math.random() * Math.PI * 2,
-        pulseAmp: 0.02 + Math.random() * 0.03,
-        pulseSpeed: 0.0009 + Math.random() * 0.0007,
-        darkColor,
-        lightColor
-      };
-    };
-
-    const updateSplatCount = () => {
-      const targetCount = width > 900 ? 120 : 55;
-      if (splats.length < targetCount) {
-        const needed = targetCount - splats.length;
-        for (let i = 0; i < needed; i++) {
-          splats.push(createSplat(Math.random(), Math.random()));
-        }
-      } else if (splats.length > targetCount) {
-        splats.length = targetCount;
-      }
-    };
-
-    const resizeCanvas = () => {
-      const parent = canvas.parentElement;
-      if (!parent) return;
-      const rect = parent.getBoundingClientRect();
-      width = rect.width;
-      height = rect.height;
-      canvas.width = width;
-      canvas.height = height;
-
-      updateSplatCount();
-
-      splats.forEach((splat) => {
-        splat.x = splat.rx * width;
-        splat.y = splat.ry * height;
-      });
-
-      if (reduceMotion.matches) {
-        drawStatic();
-      }
-    };
-
-    let isHeroVisible = true;
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        isHeroVisible = entry.isIntersecting;
-      });
-    }, { threshold: 0 });
-
-    const parent = canvas.parentElement;
-    if (parent) {
-      observer.observe(parent);
-    }
-
-    const drawSplat = (splat, timestamp) => {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      const color = isDark ? splat.darkColor : splat.lightColor;
-
-      const minOp = isDark ? 0.06 : 0.04;
-      const maxOp = isDark ? 0.18 : 0.10;
-      const opacity = minOp + splat.baseOpacity * (maxOp - minOp);
-
-      let currentOpacity = opacity + Math.sin(timestamp * splat.pulseSpeed + splat.pulsePhase) * splat.pulseAmp;
-      currentOpacity = Math.max(0.01, Math.min(1.0, currentOpacity));
-
-      ctx.save();
-      ctx.translate(splat.x, splat.y);
-      ctx.rotate(splat.rotation);
-
-      const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, splat.scaleX);
-      gradient.addColorStop(0, `rgba(${color.r}, ${color.g}, ${color.b}, ${currentOpacity})`);
-      gradient.addColorStop(1, `rgba(${color.r}, ${color.g}, ${color.b}, 0)`);
-
-      ctx.scale(1, splat.scaleY / splat.scaleX);
-      ctx.beginPath();
-      ctx.arc(0, 0, splat.scaleX, 0, Math.PI * 2);
-      ctx.fillStyle = gradient;
-      ctx.fill();
-      ctx.restore();
-    };
-
-    const drawStatic = () => {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      const bgColor = getComputedStyle(document.documentElement)
-        .getPropertyValue("--color-bg").trim();
-      ctx.fillStyle = bgColor || (isDark ? "rgb(10, 14, 26)" : "rgb(245, 247, 252)");
-      ctx.fillRect(0, 0, width, height);
-
-      splats.forEach((splat) => {
-        drawSplat(splat, 0);
-      });
-    };
-
-    let lastFrameTime = 0;
-    const fpsInterval = 1000 / 30;
-
-    const animate = (timestamp) => {
-      if (reduceMotion.matches) {
-        return;
-      }
-
-      requestAnimationFrame(animate);
-
-      if (!isHeroVisible || document.hidden || document.visibilityState === "hidden") {
-        return;
-      }
-
-      const elapsed = timestamp - lastFrameTime;
-      if (elapsed < fpsInterval) {
-        return;
-      }
-      lastFrameTime = timestamp - (elapsed % fpsInterval);
-
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      ctx.fillStyle = isDark ? "rgba(10, 14, 26, 0.18)" : "rgba(245, 247, 252, 0.22)";
-      ctx.fillRect(0, 0, width, height);
-
-      splats.forEach((splat) => {
-        splat.rotation += splat.vRotation;
-
-        splat.x += splat.vx;
-        splat.y += splat.vy;
-
-        const limitX = splat.scaleX;
-        const limitY = splat.scaleX;
-
-        if (splat.x < -limitX) splat.x += width + limitX * 2;
-        if (splat.x > width + limitX) splat.x -= width + limitX * 2;
-        if (splat.y < -limitY) splat.y += height + limitY * 2;
-        if (splat.y > height + limitY) splat.y -= height + limitY * 2;
-
-        splat.rx = splat.x / width;
-        splat.ry = splat.y / height;
-
-        drawSplat(splat, timestamp);
-      });
-    };
-
-    const themeObserver = new MutationObserver(() => {
-      if (reduceMotion.matches) {
-        drawStatic();
-      }
-    });
-    themeObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"]
-    });
-
-    reduceMotion.addEventListener("change", () => {
-      if (reduceMotion.matches) {
-        drawStatic();
-      } else {
-        lastFrameTime = performance.now();
-        requestAnimationFrame(animate);
-      }
-    });
-
-    let resizeTimeout;
-    const handleResize = () => {
-      clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(() => {
-        resizeCanvas();
-      }, 150);
-    };
-
-    window.addEventListener("resize", handleResize);
-    resizeCanvas();
-
-    if (!reduceMotion.matches) {
-      requestAnimationFrame(animate);
-    }
+  const closeCvMenu = () => {
+    const open = document.querySelector("[data-cv-dropdown].open");
+    if (!open) return;
+    open.classList.remove("open");
+    const trigger = open.querySelector("button");
+    trigger.setAttribute("aria-expanded", "false");
+    return trigger;
   };
 
   const initCvDropdowns = () => {
     document.querySelectorAll("[data-cv-dropdown]").forEach((dropdown) => {
-      const toggleBtn = dropdown.querySelector("button, .nav-cv");
-      if (!toggleBtn || toggleBtn.dataset.cvBound === "true") return;
-      toggleBtn.dataset.cvBound = "true";
-
-      toggleBtn.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const isOpen = dropdown.classList.contains("open");
-        document.querySelectorAll("[data-cv-dropdown].open").forEach((d) => d.classList.remove("open"));
-        if (!isOpen) {
-          dropdown.classList.add("open");
-          toggleBtn.setAttribute("aria-expanded", "true");
-        } else {
-          toggleBtn.setAttribute("aria-expanded", "false");
-        }
+      const trigger = dropdown.querySelector("button");
+      trigger.addEventListener("click", () => {
+        if (closeCvMenu() === trigger) return;
+        dropdown.classList.add("open");
+        trigger.setAttribute("aria-expanded", "true");
       });
     });
-
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest("[data-cv-dropdown]")) {
-        document.querySelectorAll("[data-cv-dropdown].open").forEach((d) => {
-          d.classList.remove("open");
-          const toggleBtn = d.querySelector("button, .nav-cv");
-          if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
-        });
-      }
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest("[data-cv-dropdown] button")) closeCvMenu();
+    });
+    document.addEventListener("focusin", (event) => {
+      if (!event.target.closest("[data-cv-dropdown].open")) closeCvMenu();
     });
   };
 
+  initStats();
   applyTheme(getPreferredTheme());
   applyLanguage(currentLanguage);
   attachDetailTriggers();
   initCvDropdowns();
   refreshIcons();
   setScrolledState();
-  setupRevealObserver();
   setupActiveSectionObserver();
   initStarryCanvas();
+  new IntersectionObserver(([entry]) => {
+    heroVisible = entry.isIntersecting;
+    syncBackground();
+  }).observe(document.getElementById("home"));
+  document.addEventListener("visibilitychange", syncBackground);
+  reduceMotion.addEventListener("change", () => {
+    syncBackground();
+    setupRevealObserver();
+  });
 
-  window.addEventListener("scroll", setScrolledState, { passive: true });
+  new ResizeObserver(scheduleActiveSectionUpdate).observe(document.body);
+  new ResizeObserver(() => {
+    const active = navMenu.querySelector(".active");
+    if (active) positionIndicator(active);
+  }).observe(navMenu);
 
   themeToggle?.addEventListener("click", () => {
     applyTheme(activeTheme === "dark" ? "light" : "dark");
@@ -1882,7 +1932,7 @@
   });
 
   document.addEventListener("keydown", (event) => {
-    if (detailModal && !detailModal.hidden) {
+    if (detailModal && !detailModal.hidden && lightbox.hidden) {
       trapFocus(event, detailPanel);
     }
 
@@ -1891,9 +1941,10 @@
     }
 
     if (event.key === "Escape") {
-      closeDetailModal();
-      closeLightbox();
-      closeNav();
+      if (!lightbox.hidden) closeLightbox();
+      else if (!detailModal.hidden) closeDetailModal();
+      else if (document.querySelector("[data-cv-dropdown].open")) closeCvMenu()?.focus();
+      else closeNav();
     }
 
     if (lightbox && !lightbox.hidden && event.key === "ArrowLeft") {
@@ -1906,7 +1957,7 @@
   });
 
   window.addEventListener("resize", () => {
-    if (window.matchMedia("(min-width: 981px)").matches) {
+    if (window.matchMedia("(min-width: 1181px)").matches) {
       closeNav();
     }
   });

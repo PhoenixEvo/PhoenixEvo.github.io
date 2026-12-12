@@ -127,7 +127,7 @@ const SiteData = {
   experiences: [
     {
       detailId: "bmw-program",
-      logo: "./assets/experiences/bmw-2026/bmw26-logo.webp",
+      logo: null,
       coverImage: "./assets/experiences/bmw-2026/bmw26-2.webp",
       tags: ["Digital Twin", "Industrial Simulation", "AI", "International"],
       en: {
@@ -721,6 +721,15 @@ const SiteData = {
   papers: [
     {
       status: "accepted",
+      summaryEn: "On ViGoEmotions, adding a fixed emoji branch to ViSoBERT did not significantly change Macro-F1 or mean average precision under either loss function.",
+      summaryVi: "Trên ViGoEmotions, việc thêm nhánh emoji cố định vào ViSoBERT không làm thay đổi có ý nghĩa thống kê Macro-F1 hay mAP với cả hai hàm mất mát.",
+      results: {
+        contextEn: "ViGoEmotions · three-seed ensembles",
+        contextVi: "ViGoEmotions · tổ hợp mô hình từ ba seed",
+        labelsEn: ["Test comments", "Macro-F1 range"],
+        labelsVi: ["Bình luận kiểm thử", "Khoảng Macro-F1"],
+        rows: [["2,067", "0.6248–0.6281"]]
+      },
       titleEn: "EmoViS: Emoji-Augmented ViSoBERT for Fine-Grained Multi-Label Emotion Recognition in Vietnamese Social Media Text",
       titleVi: "EmoViS: Emoji-Augmented ViSoBERT for Fine-Grained Multi-Label Emotion Recognition in Vietnamese Social Media Text",
       authors: [
@@ -739,11 +748,33 @@ const SiteData = {
       badgeKey: "badge.conference",
       links: { code: "https://github.com/PhoenixEvo/vietnamese-emoji-emotion-recognition", pdf: null },
       image: "./assets/projects/EmoViS.webp",
+      imageSize: [7500, 2506],
       imageAlt: "Dual-branch EmoViS architecture pairing a ViSoBERT text encoder with a fixed 300-dimensional Emoji2Vec projection branch and a GELU fusion classifier for 28-label Vietnamese emotion recognition.",
       codeAriaLabel: "View code for EmoViS"
     },
     {
       status: "accepted",
+      summaryEn: "ADP uses local density to prune redundant Gaussians. Halving the count reduced mean PSNR by 0.073 dB across nine Mip-NeRF 360 scenes.",
+      summaryVi: "ADP dùng mật độ cục bộ để loại Gaussian dư thừa. Khi giảm một nửa số Gaussian, PSNR trung bình giảm 0,073 dB trên chín cảnh Mip-NeRF 360.",
+      // Bicycle held-out scores from the three 30k runs in portfolio_exports/bicycle/metadata.json.
+      // These are independent of both the orbit footage and the nine-scene results below.
+      orbit: {
+        prefix: "./assets/projects/bicycle/bicycle-baseline-vs-adp",
+        baseline: { count: 4656236, psnr: 25.7030, ssim: 0.7801, lpips: 0.2016 },
+        variants: {
+          30: { count: 3259198, psnr: 25.7392, ssim: 0.7823, lpips: 0.2048 },
+          50: { count: 2327911, psnr: 25.7495, ssim: 0.7782, lpips: 0.2193 }
+        }
+      },
+      results: {
+        contextEn: "Mean PSNR over 9 Mip-NeRF 360 scenes",
+        contextVi: "PSNR trung bình trên 9 cảnh Mip-NeRF 360",
+        controlEn: "Gaussian reduction", controlVi: "Tỷ lệ giảm Gaussian",
+        options: ["0%", "30%", "50%"], initial: 2,
+        labelsEn: ["PSNR", "Change vs. baseline"],
+        labelsVi: ["PSNR", "So với đối chứng"],
+        rows: [["28.10 dB", "0 dB"], ["28.13 dB", "+0.031 dB"], ["28.03 dB", "−0.073 dB"]]
+      },
       titleEn: "Adaptive Density-Based Geometry Compression for Efficient 3D Gaussian Splatting",
       titleVi: "Adaptive Density-Based Geometry Compression for Efficient 3D Gaussian Splatting",
       authors: [
@@ -764,11 +795,23 @@ const SiteData = {
       presentationDetailId: "gtsd-2026-presentation",
       links: { code: "https://github.com/PhoenixEvo/3dgs-adp", pdf: "https://1drv.ms/b/c/D4E310767890E57B/IQBObjQAFLoBRJpiBHYHjvb3AZo0r7o-LHkfBChWfIChrMo?e=bPmocy" },
       image: "./assets/projects/ADP.webp",
+      imageSize: [2300, 951],
       imageAlt: "Adaptive Density Pruning for 3D Gaussian Splatting result",
       codeAriaLabel: "View code for Adaptive Density Pruning"
     },
     {
       status: "preprint",
+      summaryEn: "Residual 3D Gaussian splatting reconstructs missing CT slices without external training data. Clamped cubic interpolation still led on 10 of 18 primary tests.",
+      summaryVi: "3D Gaussian Splatting phần dư tái tạo lát cắt CT mà không cần dữ liệu huấn luyện ngoài. Nội suy bậc ba có giới hạn vẫn tốt hơn trong 10/18 kiểm định chính.",
+      results: {
+        contextEn: "PSNR on 21 held-out CT scans",
+        contextVi: "PSNR trên 21 ca CT kiểm thử độc lập",
+        controlEn: "Slice spacing factor", controlVi: "Hệ số giãn lát cắt",
+        options: ["2×", "3×", "4×"],
+        labelsEn: ["Residual 3DGS", "Clamped cubic"],
+        labelsVi: ["3DGS phần dư", "Bậc ba có giới hạn"],
+        rows: [["42.62 dB", "43.06 dB"], ["38.61 dB", "38.74 dB"], ["36.20 dB", "36.31 dB"]]
+      },
       titleEn: "Self-Supervised CT Through-Plane Interpolation via Residual 3D Gaussian Splatting",
       titleVi: "Self-Supervised CT Through-Plane Interpolation via Residual 3D Gaussian Splatting",
       authors: [
@@ -784,11 +827,24 @@ const SiteData = {
       badgeKey: null,
       links: { code: "https://github.com/PhoenixEvo/ct-slice-interpolation-3dgs", pdf: null },
       image: "./assets/projects/3DGS-Res.webp",
+      imageSize: [3038, 1179],
       imageAlt: "CT slice interpolation via 3D Gaussian Splatting",
       codeAriaLabel: "View code for CT interpolation research"
     },
     {
       status: "defended",
+      results: {
+        contextEn: "Mean Dice scores from the research poster",
+        contextVi: "Điểm Dice trung bình theo poster nghiên cứu",
+        labelsEn: ["HRF", "DRIVE"],
+        labelsVi: ["HRF", "DRIVE"],
+        rows: [["0.7743", "0.8104"]]
+      },
+      // Aligned panels in the original 6300 × 10236 poster, in source pixels.
+      comparison: {
+        width: 936, height: 620, columns: [3206, 4174, 5142],
+        samples: [["01_dr", 7569], ["01_g", 8421], ["01_h", 9267]]
+      },
       titleEn: "Advanced Retinal Vessel Analysis Using Deep Learning for High-Resolution Segmentation",
       titleVi: "Advanced Retinal Vessel Analysis Using Deep Learning for High-Resolution Segmentation",
       authors: [
@@ -805,6 +861,7 @@ const SiteData = {
       badgeKey: "badge.rated_good",
       links: { code: "https://github.com/PhoenixEvo/retinal-vessel-segmentation", pdf: null },
       image: "./assets/projects/retinal_seg.webp",
+      imageSize: [6300, 10236],
       imageAlt: "Retinal vessel segmentation result",
       codeAriaLabel: "View code for Retinal Vessel Analysis"
     }

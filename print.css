@@ -3,6 +3,7 @@
   /* Hide non-content elements */
   .site-header,
   .hero-video-bg,
+  .avatar-art,
   #starry-canvas,
   .nav-toggle,
   .theme-toggle,
@@ -15,6 +16,15 @@
   .contact-button,
   .footer nav,
   .footer-updated,
+  .hero-socials,
+  .scroll-cue,
+  .stats,
+  .comparison,
+  .orbit-switch,
+  .orbit-demo,
+  .figure-label,
+  .result-control,
+  .paper-abstract summary,
   .quick-links,
   .contact-links,
   #certificates,
@@ -53,6 +63,9 @@
   }
 
   /* Keep paper cards readable */
+  .hero { min-height: auto; }
+  .paper-abstract::details-content { content-visibility: visible; }
+  .paper-abstract > p { display: block; }
   .paper {
     break-inside: avoid;
     border: 1px solid #ddd !important;
@@ -63,6 +76,8 @@
   .paper-thumb {
     max-width: 180px !important;
   }
+  .paper-wide .paper-thumb { max-width: 100% !important; }
+  .orbit .paper-media[hidden] { display: grid !important; }
 
   /* Avoid page breaks inside important blocks */
   .education-item,

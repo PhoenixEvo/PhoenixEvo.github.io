@@ -111,6 +111,7 @@
       </button>
 
       <div class="nav-menu" id="nav-menu" data-nav-menu>
+        <span class="nav-indicator" aria-hidden="true"></span>
         <a class="nav-link" href="#home" data-i18n="nav.home">Home</a>
         <a class="nav-link" href="#news" data-i18n="nav.news">News</a>
         <a class="nav-link" href="#about" data-i18n="nav.about">About</a>
@@ -163,17 +164,242 @@
       <div class="hero-video-bg" aria-hidden="true">
         <video class="hero-video--dark"
           src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260217_030345_246c0224-10a4-422c-b324-070b7c0eceda.mp4"
-          autoplay loop muted playsinline preload="none"></video>
+          loop muted playsinline preload="none"></video>
         <video class="hero-video--light"
           src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260228_065522_522e2295-ba22-457e-8fdb-fbcd68109c73.mp4"
-          autoplay loop muted playsinline preload="none"></video>
+          loop muted playsinline preload="none"></video>
         <div class="hero-video-overlay" aria-hidden="true"></div>
       </div>
-      <canvas id="starry-canvas"></canvas>
-      <div class="hero-inner reveal">
-        <div class="hero-photo-frame">
-          <img class="hero-photo" src="./assets/images/profile.webp" alt="Portrait of Nguyen Nhat Phat" width="260"
-            height="260">
+      <canvas id="starry-canvas" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <div class="hero-portrait">
+          <svg class="avatar-art" aria-hidden="true" focusable="false" viewBox="0 0 520 470">
+            <defs>
+              <linearGradient id="avatar-ivory" x1="0" y1="0" x2=".92" y2="1">
+                <stop stop-color="white"/>
+                <stop offset=".49" stop-color="#faffff"/>
+                <stop offset=".8" stop-color="#c3e5ff"/>
+                <stop offset="1" stop-color="#fff9dd"/>
+              </linearGradient>
+              <linearGradient id="avatar-gold" x2="1" y2=".5">
+                <stop stop-color="#ac702a"/>
+                <stop offset=".3" stop-color="#ffe093"/>
+                <stop offset=".52" stop-color="#b77c35"/>
+                <stop offset=".82" stop-color="#ffe4a1"/>
+                <stop offset="1" stop-color="#ab651e"/>
+              </linearGradient>
+              <linearGradient id="avatar-cobalt" x1="0" y1=".75" x2=".8" y2="0">
+                <stop stop-color="#0b28b9"/>
+                <stop offset=".32" stop-color="#134dfa"/>
+                <stop offset=".65" stop-color="#138eff"/>
+                <stop offset=".87" stop-color="#3addff"/>
+                <stop offset="1" stop-color="#d6fcff"/>
+              </linearGradient>
+              <linearGradient id="avatar-ice" x1="0" y1="1" x2=".9" y2="0">
+                <stop stop-color="#216cff"/>
+                <stop offset=".45" stop-color="#44edff"/>
+                <stop offset=".8" stop-color="#aeffff"/>
+                <stop offset="1" stop-color="#fff"/>
+              </linearGradient>
+              <linearGradient id="avatar-stream" x1="0" y1="0" x2=".94" y2=".48">
+                <stop stop-color="#2233c3"/>
+                <stop offset=".46" stop-color="#166eff"/>
+                <stop offset=".79" stop-color="#43cdff"/>
+                <stop offset="1" stop-color="#10a4ff"/>
+              </linearGradient>
+              <radialGradient id="avatar-sky">
+                <stop stop-color="#1576ff" stop-opacity=".62"/>
+                <stop offset=".66" stop-color="#006cff" stop-opacity=".29"/>
+                <stop offset="1" stop-color="#0b43ac" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="avatar-sun">
+                <stop stop-color="#fffbe0"/>
+                <stop offset=".68" stop-color="#fffcd9" stop-opacity=".42"/>
+                <stop offset="1" stop-color="white" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="avatar-shine" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="3"/>
+              </filter>
+              <path id="avatar-spark" d="M0 -12 Q1 -1 8 0 Q1 1 0 12 Q-1 1 -8 0 Q-1 -1 0 -12Z"/>
+              <g id="avatar-plume-eye">
+                <path d="M-44 0C-20 -4 -4 -24 24 -6Q38 1 48 -6 C17 0 3 21 -24 8Z" fill="#1056d6"/>
+                <path d="M-36 1Q-5 -22 22 -6 Q39 1 52 -12 Q38 5 17 2 Q-5 19 -36 1Z" fill="url(#avatar-ice)"/>
+                <path d="M-26 1C-10 -14 3 -10 19 -3C6 8 -7 11 -26 1Z" fill="#051749" stroke="#b8ffff" stroke-width="1.4"/>
+                <path d="M-17 0Q-6 -10 9 -3Q0 6 -17 0Z" fill="#1fb5ff"/>
+                <path d="M-12 0Q-5 -6 3 -3Q-2 1 -12 0Z" fill="#f3ffff"/>
+              </g>
+              <g id="avatar-pin" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M0 -123V-133 M-15 -132L-14 -128 M15 -132L14 -128"/>
+                <path d="M0 -143L3 -138 0 -134 -3 -138Z" fill="currentColor"/>
+              </g>
+              <g id="avatar-wing">
+                <g class="wingtip" stroke="#7196af" stroke-width=".85" stroke-linejoin="round" fill="url(#avatar-ivory)">
+                  <path d="M159 306C132 261 160 199 98 170Q43 139 25 91C16 141 36 187 82 210L136 291Z"/>
+                  <path d="M147 294C119 219 54 210 17 150Q18 220 98 249Z"/>
+                  <path d="M151 316C124 257 58 248 22 202C32 261 92 282 126 286Z"/>
+                  <path d="M163 323C126 278 76 284 36 244C51 294 108 307 147 310Z"/>
+                  <path d="M173 335C123 308 90 311 60 283Q79 322 156 331Z"/>
+                  <path d="M176 342Q109 337 90 315Q99 341 165 345Z"/>
+                  <g fill="none" stroke="url(#avatar-gold)" stroke-width="1.45">
+                    <path d="M27 109Q34 169 112 210 M25 173Q48 220 120 247 M35 224Q62 257 122 270 M54 265Q84 292 138 298 M84 305L133 321"/>
+                    <path d="M26 97L35 122 45 137 55 143 M18 154L29 173 43 186" stroke-width="2"/>
+                  </g>
+                  <g fill="#7fb7df" opacity=".5" stroke="none">
+                    <path d="M26 123Q41 185 109 202L117 221Q31 182 26 123 M27 183Q49 231 117 246L130 260Q56 241 27 183 M38 238Q80 269 129 276L146 291Q73 273 38 238"/>
+                  </g>
+                </g>
+                <g fill="url(#avatar-ivory)" stroke="#78aac4" stroke-width=".95">
+                  <path d="M156 300C124 236 134 208 97 192Q64 176 54 153Q48 207 104 230Z"/>
+                  <path d="M155 310Q130 249 99 234Q71 219 56 198Q55 234 100 258Z"/>
+                  <path d="M165 318C137 273 80 260 62 233C71 275 136 300 165 318Z"/>
+                  <path d="M157 326Q91 295 79 270Q84 303 157 326Z"/>
+                </g>
+                <path d="M167 329C123 313 105 284 105 252S107 204 79 184C131 201 123 240 140 258L166 311Z" fill="url(#avatar-ivory)" stroke="url(#avatar-gold)" stroke-width="2"/>
+                <path d="M166 329C123 309 112 277 112 238L102 212M92 230L92 269 111 288" fill="none" stroke="#6daccf" stroke-width="1.15"/>
+                <path d="M151 316L119 281 119 257 116 254" stroke="url(#avatar-gold)" stroke-width="2" fill="none"/>
+                <path d="M117 284L110 274 109 265 116 275Z" fill="#40a2d8"/>
+                <circle cx="92" cy="230" r="2.3" fill="#fff" stroke="#c38d36"/>
+                <circle cx="116" cy="254" r="2.6" fill="#95f5ff" stroke="#4087bd"/>
+              </g>
+            </defs>
+            <g class="angel">
+              <ellipse cx="260" cy="227" rx="244" ry="209" fill="url(#avatar-sun)"/>
+              <g class="wing">
+                <use href="#avatar-wing"/>
+              </g>
+              <g transform="translate(520 0) scale(-1 1)">
+                <g class="wing">
+                  <use href="#avatar-wing"/>
+                </g>
+              </g>
+              <g class="floating">
+                <g transform="rotate(-7 260 60)">
+                  <ellipse cx="260" cy="60" rx="93" ry="18" stroke="#fff" stroke-width="10" filter="url(#avatar-shine)" fill="none"/>
+                  <g fill="none">
+                    <ellipse cx="260" cy="60" rx="94" ry="18" stroke="url(#avatar-gold)" stroke-width="5"/>
+                    <ellipse cx="260" cy="60" rx="94" ry="18" stroke="#fffde7" stroke-width="2"/>
+                    <ellipse cx="260" cy="60" rx="82" ry="14" stroke="#fff" stroke-width="1.5"/>
+                    <ellipse cx="260" cy="60" rx="103" ry="22" stroke="#ba8b3d" stroke-width="1" stroke-dasharray="44 7 3 3 2 25 20 150"/>
+                    <ellipse cx="260" cy="60" rx="87" ry="15" stroke="#c89543" stroke-width="1" stroke-dasharray="2 6 20 6"/>
+                  </g>
+                  <g class="pulse">
+                    <use href="#avatar-spark" transform="translate(332 49) scale(1.95)" fill="#fffde6" stroke="#d89d42" stroke-width=".7"/>
+                    <circle cx="332" cy="49" r="2" fill="white"/>
+                  </g>
+                  <use href="#avatar-spark" x="182" y="69" fill="white"/>
+                </g>
+              </g>
+              <g stroke="#ddac5c" stroke-width=".8" fill="white">
+                <use href="#avatar-spark" x="130" y="119"/>
+                <use href="#avatar-spark" x="407" y="142"/>
+                <use href="#avatar-spark" transform="translate(91 123) scale(.6)"/>
+                <use href="#avatar-spark" transform="translate(356 349) scale(.65)"/>
+              </g>
+              <path d="M208 355Q231 372 250 372L260 383 270 372Q289 372 312 355L278 371 260 393 242 371Z" fill="white" stroke="url(#avatar-gold)" stroke-width="1.2"/>
+              <path d="M255 377L260 370 265 377 260 388Z" fill="#78d8f0" stroke="#b79350"/>
+            </g>
+            <g class="phoenix">
+              <ellipse cx="260" cy="245" rx="255" ry="230" fill="url(#avatar-sky)"/>
+              <g class="plumes">
+                <g class="long-tail">
+                  <path d="M126 287 C160 423 373 434 430 299 C451 249 441 193 486 167 C454 217 487 275 451 337 C396 437 286 419 243 429 C198 439 167 458 122 434 Q164 445 196 422 C244 390 346 421 401 346 C279 439 133 357 126 287" fill="url(#avatar-stream)" opacity=".94"/>
+                  <path d="M129 299C208 434 414 418 441 295C453 244 451 209 474 181C436 226 484 356 341 393 C225 424 192 404 151 437C190 420 225 446 278 419Q256 428 210 423C272 405 420 423 456 308Q419 429 222 411C164 405 136 342 129 299" fill="url(#avatar-cobalt)"/>
+                  <path d="M469 189C435 235 473 313 379 372 C411 355 439 330 449 280 Q456 218 469 189 M463 220Q473 270 450 319Q472 291 463 220" fill="#79eeff"/>
+                  <path d="M172 433C229 390 362 444 424 338" stroke="#7cfaff" stroke-width="1.5" fill="none"/>
+                  <path d="M177 427C138 452 118 420 90 437C108 412 147 454 177 427Z" fill="url(#avatar-ice)"/>
+                </g>
+                <g class="mid-tail">
+                  <path d="M131 297C162 382 269 369 316 371 C410 377 447 332 454 289 Q453 383 390 396 Q437 389 461 368 C419 427 328 397 282 386 C224 374 150 374 131 297Z" fill="url(#avatar-cobalt)"/>
+                  <path d="M162 342C255 416 371 336 436 393Q384 386 370 397Q419 409 448 380C361 437 314 367 279 374Q191 390 162 342Z" fill="#1059eb"/>
+                  <path d="M189 358C264 394 345 359 401 389 Q348 411 312 381C335 398 391 430 453 378Q400 425 338 386Q309 369 267 375C225 379 196 365 189 358" fill="#8af9ff"/>
+                  <path d="M369 404C411 427 444 411 465 391 Q434 426 386 412 Q433 439 487 377 C450 389 440 421 369 404Z" fill="url(#avatar-cobalt)"/>
+                  <path d="M377 396Q425 417 473 363Q433 403 377 396" fill="#b3ffff"/>
+                  <path d="M396 366Q431 345 443 318C437 352 409 363 396 366Z" fill="#bdefff"/>
+                  <g transform="translate(420 390) rotate(-20)">
+                    <use href="#avatar-plume-eye"/>
+                  </g>
+                </g>
+                <g class="drop-tail">
+                  <path d="M98 247C91 339 200 368 239 382C286 400 293 453 354 422C327 453 290 446 263 421C227 388 225 378 180 362Q102 337 98 247" fill="url(#avatar-stream)"/>
+                  <path d="M100 264 Q121 340 188 355C291 382 256 463 362 416 Q308 473 261 420 C224 377 174 360 134 371 Q162 354 197 367C136 344 111 326 100 264Z" fill="url(#avatar-cobalt)"/>
+                  <path d="M158 347 C222 367 240 385 273 418C296 443 335 440 357 422 Q314 462 269 418 C233 379 198 365 158 347" fill="#8afaff"/>
+                  <path d="M99 292C120 357 192 358 210 395 Q173 362 130 381 Q158 370 177 384Q153 376 130 390 Q86 413 56 384Q98 439 163 400C195 385 205 410 225 408C207 357 136 379 99 292" fill="url(#avatar-cobalt)"/>
+                  <path d="M69 397Q98 414 130 391Q160 373 192 391Q159 379 131 399Q101 422 69 397" fill="#4ae4ff"/>
+                  <path d="M121 402Q152 369 191 390Q163 386 148 398Q126 417 102 413Z" fill="#177fff"/>
+                  <path d="M140 396 Q159 378 178 388 Q154 384 140 396" fill="#c1ffff"/>
+                  <g transform="translate(308 431) rotate(12) scale(.82)">
+                    <use href="#avatar-plume-eye"/>
+                  </g>
+                  <g transform="translate(127 394) rotate(158) scale(.85)">
+                    <use href="#avatar-plume-eye"/>
+                  </g>
+                </g>
+              </g>
+              <!-- Feathered neck and long swept crest -->
+              <g class="bird">
+                <path d="M178 334 C77 320 55 206 116 171 Q74 205 94 257 Q76 199 124 166 C160 127 185 69 253 65 C174 99 154 160 141 215 Q116 282 178 334Z" fill="url(#avatar-cobalt)"/>
+                <path d="M144 315 C97 283 95 238 117 211 Q94 264 144 315M131 307 Q64 252 89 206 Q77 256 131 307" fill="#96f6ff"/>
+                <path d="M133 280 C95 230 180 163 129 142 Q107 132 93 151 Q131 145 108 184 Q87 207 93 245 Q98 193 137 183C123 214 101 254 133 280Z" fill="url(#avatar-ice)"/>
+                <path d="M40 186 Q48 154 73 153 Q93 116 136 137 Q157 146 153 191 Q140 152 120 174 Q105 188 98 205Q96 179 108 164 Q94 167 77 161Q54 162 40 186Z" fill="url(#avatar-cobalt)" stroke="#58cfff" stroke-width="1"/>
+                <path d="M40 186 Q49 156 76 153 L91 154 Q57 162 40 186" fill="#c3fcff"/>
+                <path d="M54 179Q69 164 92 161Q64 173 54 179" fill="#44c7fe"/>
+                <path d="M75 152Q86 138 128 139Q107 142 91 159Z" fill="#041d68"/>
+                <path d="M84 149L105 144 91 153Z" fill="#baffff"/>
+                <circle cx="92" cy="149" r="2" fill="#fff"/>
+                <path d="M71 153Q85 136 108 135Q93 129 80 134Q96 121 115 134Q92 99 54 123Q102 81 125 137 C134 65 226 106 226 28 Q246 94 169 109 Q149 110 118 150Z" fill="url(#avatar-cobalt)"/>
+                <path d="M85 139Q110 118 103 102Q108 113 105 120Q108 95 138 77Q113 100 133 116Q187 47 223 74Q195 68 181 86Q161 106 147 110 Q121 154 85 139" fill="url(#avatar-stream)"/>
+                <path d="M82 141 Q112 120 121 128 C146 71 219 101 227 38 C226 111 140 67 133 131 Q114 123 82 141 M100 109Q112 104 119 99Q110 120 117 133Z" fill="#59e6ff"/>
+                <path d="M123 141C182 69 239 124 300 45Q272 96 233 98 Q268 96 290 84 C231 123 169 88 123 141" fill="url(#avatar-ice)"/>
+                <path d="M114 136Q147 108 201 109 C153 110 149 134 146 160Q142 134 114 136" fill="url(#avatar-cobalt)"/>
+                <path d="M116 148 Q143 139 147 176 Q131 147 116 148M122 160Q130 168 116 177Q120 167 122 160" fill="#dafbff"/>
+                <path d="M119 176Q152 152 138 217Q125 272 148 299Q110 267 124 226Q131 177 119 176" fill="#0c51e1"/>
+                <path d="M66 155Q82 142 96 142L119 140Q111 148 97 152Q80 157 66 155Z" fill="#041651" stroke="#099eff" stroke-width=".8"/>
+                <path d="M76 150 Q85 140 112 143 Q100 142 89 151Z" fill="#81faff"/>
+                <ellipse cx="90" cy="147.6" rx="3" ry="2" fill="#fff" transform="rotate(-16 90 147.6)"/>
+                <path d="M71 157L84 156L97 158L78 159Z" fill="#a6fbff"/>
+                <path d="M106 305 Q50 253 77 202Q65 234 75 246Q48 222 61 197C28 263 98 277 106 305" fill="url(#avatar-cobalt)"/>
+                <path d="M72 264Q47 246 57 217 Q51 231 72 264" fill="#7feaff"/>
+              </g>
+              <!-- Blue flame tongues on the trailing edge -->
+              <g class="flame">
+                <path d="M362 332 C443 273 365 189 448 124 C413 165 454 181 427 221 Q454 196 445 161 Q479 210 426 275 Q386 324 362 332" fill="url(#avatar-cobalt)"/>
+                <path d="M376 319 C430 271 393 204 433 148Q409 204 416 247 Q425 208 437 202 Q419 278 376 319" fill="#55e9ff"/>
+                <path d="M438 234Q476 203 470 143Q469 179 485 120Q495 170 438 234 M377 156Q349 83 295 75Q354 73 390 134Q383 104 391 93Q383 120 408 150Q412 176 398 201Q399 182 377 156" fill="url(#avatar-cobalt)"/>
+                <path d="M387 150Q381 124 319 82 Q384 106 387 150 M464 187L479 152 Q477 170 464 187" fill="#91ffff"/>
+              </g>
+              <g fill="none" stroke="#44c2ff" stroke-width="1.4" opacity=".95">
+                <path d="M91 291C16 235 79 204 31 202 M80 275Q62 298 100 328T146 387 M160 88Q180 85 197 61T223 41 M143 109Q152 49 186 69 M340 93Q421 113 407 197 M360 405Q446 466 487 366"/>
+              </g>
+              <g fill="#b2ffff" class="pulse">
+                <use href="#avatar-spark" x="403" y="100"/>
+                <use href="#avatar-spark" x="76" y="333"/>
+                <use href="#avatar-spark" transform="translate(250 63) scale(.65)"/>
+              </g>
+            </g>
+            <g fill="none" stroke="currentColor" class="dials">
+              <circle cx="260" cy="230" r="121" stroke-width="2.8"/>
+              <circle cx="260" cy="230" r="127" stroke-width="1" opacity=".75"/>
+              <circle class="spin" cx="260" cy="230" r="131" stroke-width="2" stroke-dasharray="64 7 3 6 18 46 5 10 46 103 32 30 3 4 3 4 25 9 8 5 27 72 51 62 26 19 6 7 50 68"/>
+              <circle class="reverse" cx="260" cy="230" r="136" stroke-width="3.6" stroke-dasharray="1 7.9" opacity=".72"/>
+              <g transform="translate(260 230)">
+                <use href="#avatar-pin"/>
+                <use href="#avatar-pin" transform="rotate(50)"/>
+                <use href="#avatar-pin" transform="rotate(-50)"/>
+                <use href="#avatar-pin" transform="rotate(135)"/>
+                <use href="#avatar-pin" transform="rotate(-135)"/>
+              </g>
+              <g class="spin">
+                <circle cx="260" cy="230" r="125" stroke-width="2" stroke-dasharray="42 743" stroke="white"/>
+                <circle cx="385" cy="230" r="3.8" fill="white"/>
+              </g>
+            </g>
+            <g class="avatar-motes">
+            </g>
+          </svg>
+          <div class="hero-photo-frame">
+            <img class="hero-photo" src="./assets/images/profile.webp" alt="Portrait of Nguyen Nhat Phat" width="260"
+              height="260">
+          </div>
         </div>
         <div class="hero-copy">
           <p class="eyebrow" data-i18n="hero.eyebrow">AI & Computer Vision Researcher</p>
@@ -185,31 +411,28 @@
           </p>
           <p class="hero-tagline" data-i18n="hero.tagline">Pursuing Computer Vision is like chasing the holy grail of perception — where optimization meets understanding.</p>
           <div class="quick-links" aria-label="Quick links">
-            <a href="mailto:nhatphatnguyen.ai@gmail.com"><i data-lucide="mail" aria-hidden="true"></i><span
-                data-i18n="hero.link.personal_email">Personal Email</span></a>
-            <a href="mailto:23110053@student.hcmute.edu.vn"><i data-lucide="graduation-cap" aria-hidden="true"></i><span
-                data-i18n="hero.link.university_email">University Email</span></a>
+            <a class="research-cta" href="#research" data-i18n="hero.research">View Research</a>
             <div class="cv-dropdown cv-dropdown--hero" data-cv-dropdown>
               <button class="cv-hero-btn" type="button" aria-expanded="false" aria-haspopup="true">
-                <i data-lucide="file-text" aria-hidden="true"></i><span data-i18n="hero.link.cv">CV</span>
+                <i data-lucide="file-text" aria-hidden="true"></i><span data-i18n="hero.link.cv">Download CV</span>
                 <i data-lucide="chevron-down" class="cv-chevron" aria-hidden="true"></i>
               </button>
               <div class="cv-dropdown__menu" role="menu">
-                <a href="./assets/cv/nguyen-nhat-phat-cv-2026.pdf" target="_blank" rel="noopener" role="menuitem">
+                <a href="./assets/cv/nguyen-nhat-phat-cv-2026.pdf" download role="menuitem">
                   <i data-lucide="file-user" aria-hidden="true"></i>
                   <div>
                     <strong data-i18n="cv.canva_title">General CV</strong>
                     <small data-i18n="cv.canva_sub">Standard Profile</small>
                   </div>
                 </a>
-                <a href="./assets/cv/CV_Industry_NguyenNhatPhat.pdf" target="_blank" rel="noopener" role="menuitem">
+                <a href="./assets/cv/CV_Industry_NguyenNhatPhat.pdf" download role="menuitem">
                   <i data-lucide="briefcase" aria-hidden="true"></i>
                   <div>
                     <strong data-i18n="cv.industry_title">Industry CV</strong>
                     <small data-i18n="cv.industry_sub">Software & Engineering</small>
                   </div>
                 </a>
-                <a href="./assets/cv/CV_Research_NguyenNhatPhat.pdf" target="_blank" rel="noopener" role="menuitem">
+                <a href="./assets/cv/CV_Research_NguyenNhatPhat.pdf" download role="menuitem">
                   <i data-lucide="graduation-cap" aria-hidden="true"></i>
                   <div>
                     <strong data-i18n="cv.research_title">Research CV</strong>
@@ -218,17 +441,20 @@
                 </a>
               </div>
             </div>
-            <a href="https://github.com/PhoenixEvo" target="_blank" rel="noopener"><svg class="brand-icon"
+            <a href="#contact" data-i18n="hero.contact">Contact Me</a>
+          </div>
+          <div class="hero-socials">
+            <a href="https://github.com/PhoenixEvo" title="GitHub" target="_blank" rel="noopener"><svg class="brand-icon"
                 aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
                 <path
                   d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.6 4.4 18.6 4.7 18.6 4.7c.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z" />
               </svg><span data-i18n="hero.link.github">GitHub</span></a>
-            <a href="https://linkedin.com/in/nguyennhatphat1203" target="_blank" rel="noopener"><svg
+            <a href="https://linkedin.com/in/nguyennhatphat1203" title="LinkedIn" target="_blank" rel="noopener"><svg
                 class="brand-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
                 <path
                   d="M20.45 20.45h-3.56v-5.58c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.95v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.32 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.1 20.45H3.54V9H7.1v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.2 0 22.23 0Z" />
               </svg><span data-i18n="hero.link.linkedin">LinkedIn</span></a>
-            <a href="https://orcid.org/0009-0003-5580-3089" target="_blank" rel="noopener">
+            <a href="https://orcid.org/0009-0003-5580-3089" title="ORCID" target="_blank" rel="noopener">
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 256 256" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path
@@ -236,28 +462,16 @@
               </svg>
               <span data-i18n="hero.link.orcid">ORCID</span>
             </a>
-            <a href="#" aria-label="Google Scholar profile (coming soon)" title="Google Scholar – coming soon"
-              style="pointer-events: none; opacity: 0.5;">
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"
-                xmlns="http://www.w3.org/2000/svg">
-                <path
-                  d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5h3.6v8H6v-8h.8L12 5.8l5.2 3.7H18v8h2.4v-8H24L12 0z" />
-              </svg>
-              <span data-i18n="hero.link.scholar">Scholar</span>
-            </a>
-            <a href="https://facebook.com/nhatphst1203" target="_blank" rel="noopener"><svg class="brand-icon"
-                aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07Z" />
-              </svg><span data-i18n="hero.link.facebook">Facebook</span></a>
           </div>
         </div>
       </div>
+      <a class="scroll-cue" href="#news"><span class="sr-only" data-i18n="nav.news">News</span></a>
     </section>
+    <div class="stats container" data-stats></div>
 
     <section class="section section-anchor" id="news" aria-labelledby="news-title">
-      <div class="container reveal">
-        <div class="section-heading">
+      <div class="container">
+        <div class="section-heading reveal">
           <p class="section-kicker" data-i18n="news.kicker">Updates</p>
           <h2 id="news-title" data-i18n="news.heading">News</h2>
         </div>
@@ -300,8 +514,8 @@
     </section>
 
     <section class="section section-anchor" id="education" aria-labelledby="education-title">
-      <div class="container reveal">
-        <div class="section-heading">
+      <div class="container">
+        <div class="section-heading reveal">
           <p class="section-kicker" data-i18n="education.kicker">Background</p>
           <h2 id="education-title" data-i18n="education.heading">Education</h2>
         </div>
@@ -345,8 +559,8 @@
     </section>
 
     <section class="section section-anchor" id="research" aria-labelledby="research-title">
-      <div class="container reveal">
-        <div class="section-heading">
+      <div class="container">
+        <div class="section-heading reveal">
           <p class="section-kicker" data-i18n="research.kicker">Publications & Preprints</p>
           <h2 id="research-title" data-i18n="research.heading">Research</h2>
           <p class="section-note"><span data-i18n="research.note.before">Author lines follow academic convention;</span>
@@ -361,8 +575,8 @@
     </section>
 
     <section class="section section-muted section-anchor" id="projects" aria-labelledby="projects-title">
-      <div class="container reveal">
-        <div class="section-heading">
+      <div class="container">
+        <div class="section-heading reveal">
           <p class="section-kicker" data-i18n="projects.kicker">Open-Source & Coursework</p>
           <h2 id="projects-title" data-i18n="projects.heading">Projects</h2>
         </div>
@@ -371,8 +585,8 @@
     </section>
 
     <section class="section section-anchor" id="experience" aria-labelledby="experience-title">
-      <div class="container reveal">
-        <div class="section-heading">
+      <div class="container">
+        <div class="section-heading reveal">
           <p class="section-kicker" data-i18n="experience.kicker">Academic Life</p>
           <h2 id="experience-title" data-i18n="experience.heading">Experience</h2>
         </div>
@@ -381,8 +595,8 @@
     </section>
 
     <section class="section section-muted section-anchor" id="awards" aria-labelledby="awards-title">
-      <div class="container reveal">
-        <div class="section-heading">
+      <div class="container">
+        <div class="section-heading reveal">
           <p class="section-kicker" data-i18n="awards.kicker">Recognition</p>
           <h2 id="awards-title" data-i18n="awards.heading">Awards</h2>
         </div>
@@ -404,8 +618,8 @@
     </section>
 
     <section class="section section-anchor" id="certificates" aria-labelledby="certificates-title">
-      <div class="container reveal">
-        <div class="section-heading">
+      <div class="container">
+        <div class="section-heading reveal">
           <p class="section-kicker" data-i18n="gallery.kicker">Certificates</p>
           <h2 id="certificates-title" data-i18n="gallery.heading">Certificates & Gallery</h2>
         </div>
@@ -421,8 +635,8 @@
     </section>
 
     <section class="section section-anchor" id="skills" aria-labelledby="skills-title">
-      <div class="container reveal">
-        <div class="section-heading">
+      <div class="container">
+        <div class="section-heading reveal">
           <p class="section-kicker" data-i18n="skills.kicker">Toolkit</p>
           <h2 id="skills-title" data-i18n="skills.heading">Skills</h2>
         </div>
@@ -484,15 +698,6 @@
               <path
                 d="M20.45 20.45h-3.56v-5.58c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.95v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.32 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.1 20.45H3.54V9H7.1v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.2 0 22.23 0Z" />
             </svg><span data-i18n="hero.link.linkedin">LinkedIn</span></a>
-          <a href="#" aria-label="Google Scholar profile (coming soon)" title="Google Scholar – coming soon"
-            style="pointer-events: none; opacity: 0.5;">
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"
-              xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5h3.6v8H6v-8h.8L12 5.8l5.2 3.7H18v8h2.4v-8H24L12 0z" />
-            </svg>
-            <span data-i18n="hero.link.scholar">Scholar</span>
-          </a>
           <a href="https://facebook.com/nhatphst1203" target="_blank" rel="noopener"><svg class="brand-icon"
               aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
               <path
@@ -550,15 +755,17 @@
     </section>
   </div>
 
-  <div class="lightbox" data-lightbox hidden>
+  <div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-labelledby="viewer-caption" hidden>
     <div class="lightbox__backdrop" data-lightbox-close></div>
     <button class="lightbox__close" type="button" aria-label="Close gallery" data-lightbox-close>&times;</button>
     <button class="lightbox__arrow lightbox__arrow--prev" type="button" aria-label="Previous image"
       data-lightbox-prev><i data-lucide="chevron-left" aria-hidden="true"></i></button>
-    <figure class="lightbox__figure" role="dialog" aria-modal="true" aria-label="Certificate image viewer"
-      tabindex="-1">
-      <img src="" alt="" data-lightbox-image>
-      <figcaption data-lightbox-caption></figcaption>
+    <figure class="lightbox__figure" tabindex="-1">
+      <div class="lightbox__viewport">
+        <img alt="" data-lightbox-image>
+      </div>
+      <figcaption id="viewer-caption" data-lightbox-caption></figcaption>
+      <button type="button" data-zoom hidden></button>
     </figure>
     <button class="lightbox__arrow lightbox__arrow--next" type="button" aria-label="Next image"
       data-lightbox-next><i data-lucide="chevron-right" aria-hidden="true"></i></button>
@@ -566,6 +773,44 @@
 
   <!-- <script>var exports = {};</script>
   <script src="https://cdn.jsdelivr.net/npm/simplex-noise@4/dist/cjs/simplex-noise.js"></script> -->
+  <template id="orbit-template">
+    <div class="orbit">
+      <div class="orbit-switch">
+        <button type="button" data-demo aria-pressed="true" data-i18n="orbit.demo">360° comparison</button>
+        <button type="button" data-method aria-pressed="false" data-i18n="orbit.method">Method overview</button>
+      </div>
+      <div class="orbit-demo">
+        <div class="orbit-player">
+          <div class="compare-stage orbit-stage">
+            <canvas width="1280" height="720" aria-hidden="true"></canvas>
+            <span class="orbit-label">Original 3DGS</span>
+            <span class="orbit-label" data-variant></span>
+            <span class="compare-line" aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="50">
+            <span class="orbit-status" role="status"></span>
+          </div>
+          <div class="orbit-controls">
+            <div class="orbit-group">
+              <button type="button" data-play></button>
+              <button type="button" data-restart data-i18n="orbit.restart">Restart</button>
+            </div>
+            <div class="orbit-group">
+              <span data-i18n="orbit.reduction">Pruning</span>
+              <button type="button" data-rate="30">30%</button>
+              <button type="button" data-rate="50">50%</button>
+            </div>
+            <button type="button" data-expand></button>
+          </div>
+        </div>
+        <p class="orbit-hint" data-i18n="orbit.hint">Drag to compare the same camera angle.</p>
+        <div class="orbit-scores">
+          <h4 data-i18n="orbit.scores">Bicycle · held-out test views</h4>
+          <div class="orbit-values" aria-live="polite" aria-atomic="true"></div>
+          <p data-i18n="orbit.source">30,000 training iterations. The orbit is a visual illustration.</p>
+        </div>
+      </div>
+    </div>
+  </template>
   <script src="./data.js"></script>
   <script src="./main.js" defer></script>
 </body>
