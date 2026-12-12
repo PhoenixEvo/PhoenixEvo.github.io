@@ -1,6 +1,8 @@
 /* ── Print styles for academic portfolio ── */
 @media print {
   /* Hide non-content elements */
+  .spotlight, .research-index, .milestones, .back-top,
+  .tool-dialog, .ct-launch, .search-launch, .copy-email,
   .site-header,
   .hero-video-bg,
   .avatar-art,

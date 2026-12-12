@@ -10,7 +10,8 @@
   const navSectionIds = new Set(navLinks.map((link) => link.getAttribute("href")?.slice(1)).filter(Boolean));
   const trackedSections = allSections.reduce((items, section) => {
     const sectionId = section.id;
-    const navId = navSectionIds.has(sectionId) ? sectionId : items[items.length - 1]?.navId;
+    const navId = sectionId === "featured" ? "research"
+      : navSectionIds.has(sectionId) ? sectionId : items[items.length - 1]?.navId;
 
     if (navId) {
       items.push({ section, navId });
@@ -70,6 +71,23 @@
 
   const translations = {
     en: {
+      "cv.view": "View CV",
+      "portrait": "Animate portrait of Nguyen Nhat Phat",
+      "timeline": "Research timeline",
+      "explore": "Explore research",
+      "all.research": "View all research",
+      "bicycle": "Bicycle scene rendered with ADP at 50% pruning",
+      "jump": "Jump to a paper",
+      "role": "My role",
+      "author": "First author",
+      "copy": "Copy email",
+      "copied": "Copied",
+      "top": "Top",
+      "search": "Search portfolio",
+      "find": "Search portfolio (Ctrl + K)",
+      "dismiss": "Close",
+      "open.pdf": "Open PDF",
+      "empty": "No matches",
       "paper.figure": "View figure",
       "orbit.featured": "Featured research",
       "orbit.demo": "360° comparison",
@@ -227,6 +245,23 @@
       "footer.updated": "Last updated:"
     },
     vi: {
+      "cv.view": "Xem CV",
+      "portrait": "Kích hoạt hiệu ứng ảnh Nguyễn Nhật Phát",
+      "timeline": "Các mốc nghiên cứu",
+      "explore": "Khám phá công trình",
+      "all.research": "Tất cả nghiên cứu",
+      "bicycle": "Cảnh Bicycle được dựng bằng ADP với mức cắt tỉa 50%",
+      "jump": "Chuyển đến bài nghiên cứu",
+      "role": "Vai trò của tôi",
+      "author": "Tác giả thứ nhất",
+      "copy": "Sao chép email",
+      "copied": "Đã sao chép",
+      "top": "Đầu",
+      "search": "Tìm kiếm hồ sơ",
+      "find": "Tìm kiếm hồ sơ (Ctrl + K)",
+      "dismiss": "Đóng",
+      "open.pdf": "Mở PDF",
+      "empty": "Không tìm thấy kết quả",
       "paper.figure": "Xem hình",
       "orbit.featured": "Nghiên cứu nổi bật",
       "orbit.demo": "So sánh 360°",
@@ -878,6 +913,82 @@
     return view;
   };
 
+  const paperLink = (item, label) => {
+    const a = element("a", "", label);
+    a.href = "#research-" + item.slug;
+    return a;
+  };
+
+  const renderHighlights = () => {
+    const featured = siteData.papers.find(item => item.slug === siteData.featuredResearch) || siteData.papers[0];
+    const spot = document.getElementById("featured");
+    const nav = document.querySelector(".research-index");
+    nav.setAttribute("aria-label", t("jump"));
+    nav.replaceChildren(...siteData.papers.map(item => paperLink(item, item.short)));
+    const timeline = element("details", "milestones");
+    timeline.append(element("summary", "", t("timeline")));
+    const events = element("ol");
+    const index = document.getElementById("research-data") || element("script");
+    index.type = "application/ld+json";
+    index.id = "research-data";
+    index.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: t("research.heading"),
+      itemListElement: siteData.papers.map((paper, i) => ({
+        "@type": "ListItem", position: i + 1,
+        item: {
+          "@type": "ScholarlyArticle", name: paper.titleEn,
+          url: "https://nhatphat.cv/#research-" + paper.slug,
+          author: paper.authors.map(({name}) => ({ "@type": "Person", name }))
+        }
+      }))
+    });
+    if (!index.isConnected) document.head.append(index);
+    for (const item of [...siteData.papers].reverse()) {
+      const {date, en, vi} = item.milestone;
+      const when = currentLanguage === "vi" ? date.replace("Dec ", "12/").replace("Jul ", "07/") : date;
+      const row = element("li");
+      row.append(element("strong", "", when), paperLink(item, currentLanguage === "vi" ? vi : en));
+      events.append(row);
+    }
+    timeline.append(events);
+    document.querySelector("#research .milestones")?.remove();
+    nav.before(timeline);
+    spot.hidden = !featured;
+    if (!featured) return;
+    const title = localized(featured, "titleEn", "titleVi");
+    const image = new Image();
+    image.loading = "lazy";
+    image.src = featured.preview || featured.image;
+    image.alt = featured.preview ? t("bicycle") : featured.imageAlt;
+    const preview = paperLink(featured);
+    preview.setAttribute("aria-label", t("explore") + " · " + title);
+    preview.className = "spotlight-image";
+    preview.append(image);
+    if (featured.orbit) preview.append(element("span", "", "Bicycle   /   ADP 50%"));
+    const copy = element("div", "spotlight-copy");
+    const heading = element("h2", "", title);
+    heading.id = "featured-title";
+    const links = element("div", "spotlight-links");
+    const all = element("a", "", t("all.research"));
+    all.href = "#research";
+    links.append(paperLink(featured, t("explore")), all);
+    copy.append(element("p", "section-kicker", t("orbit.featured") + "  /  " + featured.venueShort),
+      heading, element("p", "", localized(featured, "summaryEn", "summaryVi") || featured.milestone[currentLanguage]), links);
+    spot.replaceChildren(preview, copy);
+  };
+
+  const highlightPaper = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target?.classList.contains("paper")) return;
+    if (motionAllowed()) target.animate([
+      {outline: "3px solid transparent"}, {outline: "3px solid var(--color-primary)", offset: .48},
+      {outline: "3px solid transparent"}
+    ], {duration: 1550, delay: 420});
+  };
+  window.addEventListener("hashchange", highlightPaper);
+
   const renderPapers = () => {
     if (!paperList) return;
 
@@ -887,6 +998,8 @@
     siteData.papers.forEach((item) => {
       const article = document.createElement("article");
       article.className = "paper reveal";
+      article.id = "research-" + item.slug;
+      article.tabIndex = -1;
       const title = localized(item, "titleEn", "titleVi");
       const media = element("div", "paper-media");
       const thumb = element("button", "paper-thumb");
@@ -949,6 +1062,7 @@
       statusBadge.className = `paper-status paper-status--${item.status}`;
       statusBadge.textContent = STATUS_LABELS[currentLanguage][item.status];
 
+      if (item.slug === "ct") badges.prepend(element("span", "badge", item.short));
       badges.append(statusBadge);
       const description = element("p", "paper-summary", item.summaryEn
         ? localized(item, "summaryEn", "summaryVi")
@@ -986,7 +1100,7 @@
         links.append(presBtn);
       }
 
-      if (item.orbit) {
+      if (item.slug === siteData.featuredResearch) {
         article.classList.add("paper-featured");
         badges.prepend(element("span", "featured-label", t("orbit.featured")));
       }
@@ -1015,7 +1129,14 @@
         aggregate.append(element("summary", "", t("orbit.all")), resultPanel(item.results));
         content.append(aggregate);
       } else if (item.results) content.append(resultPanel(item.results));
-      content.append(description, links);
+      if (item.slug === "ct" && window.createCTViewer) content.append(window.createCTViewer(currentLanguage));
+      content.append(description);
+      if (item.roleEn || item.authors[0]?.bold) {
+        const role = element("p", "paper-role");
+        role.append(element("strong", "", t("role") + " · "), localized(item, "roleEn", "roleVi") || t("author"));
+        content.append(role);
+      }
+      content.append(links);
       if (item.summaryEn) {
         const abstract = element("details", "paper-abstract");
         const summary = element("summary", "", t("paper.abstract"));
@@ -1296,10 +1417,18 @@
     currentLanguage = language;
     root.setAttribute("lang", language);
     labelThemeToggle();
+    navToggle.setAttribute("aria-label", language === "vi"
+      ? (navMenu.classList.contains("open") ? "Đóng điều hướng" : "Mở điều hướng")
+      : (navMenu.classList.contains("open") ? "Close navigation menu" : "Open navigation menu"));
 
     renderNews();
     renderAwards();
+    renderHighlights();
     renderPapers();
+    updatePortraitAccessibility();
+    document.querySelector(".back-top").setAttribute("aria-label", language === "vi" ? "Về đầu trang" : "Back to top");
+    const stamp = document.querySelector(".footer-updated time");
+    stamp.textContent = new Intl.DateTimeFormat(language === "vi" ? "vi-VN" : "en-GB", {dateStyle:"medium",timeZone:"UTC"}).format(new Date(stamp.dateTime));
     renderProjects();
     renderExperiences(language);
     renderGallery();
@@ -1641,27 +1770,109 @@
   }
 
   portrait.addEventListener("pointermove", (event) => {
-    if (reduceMotion.matches || event.pointerType !== "mouse") return;
+    if (!motionAllowed() || event.pointerType !== "mouse") return;
     const box = portrait.getBoundingClientRect();
     portraitArt.style.setProperty("--offset-x", ((event.clientX - box.left) / box.width - .5) * 5 + "px");
     portraitArt.style.setProperty("--offset-y", ((event.clientY - box.top) / box.height - .5) * 5 + "px");
   });
 
   const videos = document.querySelectorAll(".hero-video-bg video");
-  videos.forEach((video) => {
-    video.addEventListener("loadeddata", () => video.classList.add("ready"));
-    video.addEventListener("error", () => video.classList.remove("ready"));
-  });
+  const mobileScene = matchMedia("(max-aspect-ratio: 3/4) and (max-width: 820px)");
   let heroVisible = false;
+  const motionAllowed = () => !reduceMotion.matches;
+  const updatePortraitAccessibility = () => {
+    portrait.setAttribute("aria-label", t("portrait"));
+    portrait.setAttribute("aria-disabled", String(!motionAllowed()));
+    portrait.tabIndex = motionAllowed() ? 0 : -1;
+  };
+
   const syncBackground = () => {
-    portraitArt.classList.toggle("paused", !heroVisible || document.hidden);
-    videos.forEach((video) => {
-      const selected = video.classList.contains("hero-video--" + activeTheme);
-      if (!selected || !heroVisible || document.hidden || reduceMotion.matches) {
+    const active = heroVisible && !document.hidden && motionAllowed();
+    if (!active) portraitArt.getAnimations({subtree: true}).forEach(animation => {
+      if (animation.id === "portrait-burst") animation.cancel();
+    });
+    portraitArt.classList.toggle("paused", !active);
+    videos.forEach(video => {
+      if (!active || video.dataset.scene !== activeTheme) {
         video.pause();
-      } else {
-        video.play().catch(() => {});
+        return;
       }
+      const local = "./assets/hero/" + activeTheme + (mobileScene.matches ? "-mobile" : "") + ".mp4";
+      if (video.dataset.local !== local) {
+        video.classList.remove("ready");
+        video.dataset.local = local;
+        video.src = local;
+      }
+      // A browser that blocks autoplay can still show the scene poster and animated portrait.
+      video.play().catch(() => {});
+    });
+  };
+  videos.forEach(video => {
+    video.addEventListener("loadeddata", () => video.classList.add("ready"));
+    video.addEventListener("error", () => {
+      video.classList.remove("ready");
+      if (video.src === video.dataset.original || !video.dataset.local) return;
+      video.src = video.dataset.original;
+      syncBackground();
+    });
+  });
+  mobileScene.addEventListener("change", syncBackground);
+
+  const animatePortrait = () => {
+    if (!motionAllowed() || !heroVisible || document.hidden) return;
+    const dark = activeTheme === "dark";
+    const flash = (target, frames, duration, delay = 0) => {
+      target.getAnimations().find(animation => animation.id === "portrait-burst")?.cancel();
+      target.animate(frames, { duration, delay, easing: "ease-in-out", id: "portrait-burst" });
+    };
+    flash(motes, [{opacity: 0, scale: ".85"}, {opacity: 1, scale: "1.16"}, {opacity: 1, scale: "1"}], 950);
+    if (dark) {
+      flash(portraitArt.querySelector(".flame"), {scale:["1","1.17","1"],filter:["none","drop-shadow(0 0 7px #58efff)","none"]}, 900);
+      portraitArt.querySelectorAll(".plumes use").forEach((eye, i) => {
+        flash(eye, {filter:["none","brightness(1.8) drop-shadow(0 0 7px cyan)","none"]}, 520, 180 + i * 165);
+      });
+    } else {
+      portraitArt.querySelectorAll(".wing").forEach(wing => {
+        flash(wing, {rotate:["0deg","10deg","-3deg","0deg"]}, 1200);
+      });
+      flash(portraitArt.querySelector(".floating"), {opacity:[.2,1,1], translate:["0 13px","0 -4px","0 0"]}, 1100);
+    }
+  };
+  portrait.addEventListener("click", animatePortrait);
+  portrait.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      if (!event.repeat) animatePortrait();
+    }
+  });
+
+  let themeTransition;
+  const switchTheme = () => {
+    const theme = activeTheme === "dark" ? "light" : "dark";
+    if (!document.startViewTransition || !motionAllowed()) {
+      applyTheme(theme);
+      animatePortrait();
+      return;
+    }
+
+    themeTransition?.skipTransition();
+    const box = themeToggle.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.style.setProperty("--theme-x", x - innerWidth / 2 + "px");
+    root.style.setProperty("--theme-y", y - innerHeight / 2 + "px");
+    root.style.setProperty("--theme-diameter", Math.ceil(radius * 2 / .7) + "px");
+    const transition = document.startViewTransition(() => {
+      root.classList.add("revealing-theme");
+      applyTheme(theme);
+    });
+    themeTransition = transition;
+    transition.ready.then(animatePortrait, () => {});
+    transition.finished.finally(() => {
+      if (themeTransition !== transition) return;
+      root.classList.remove("revealing-theme");
+      themeTransition = null;
     });
   };
 
@@ -1674,13 +1885,6 @@
   };
 
   const applyTheme = (theme) => {
-    if (heroVisible && !reduceMotion.matches && activeTheme !== theme) {
-      motes.animate([
-        { opacity: 0, transform: "scale(.85)" },
-        { opacity: 1, offset: .4 },
-        { opacity: 0, transform: "scale(1.18)" }
-      ], { duration: 900, easing: "ease-out" });
-    }
     localStorage.setItem("theme", theme);
     activeTheme = theme;
     root.dataset.theme = theme;
@@ -1704,7 +1908,7 @@
     document.body.classList.remove("nav-open");
     navMenu.classList.remove("open");
     navToggle.setAttribute("aria-expanded", "false");
-    navToggle.setAttribute("aria-label", "Open navigation menu");
+    navToggle.setAttribute("aria-label", currentLanguage === "vi" ? "Mở điều hướng" : "Open navigation menu");
     navToggle.innerHTML = '<i data-lucide="menu" aria-hidden="true"></i>';
     refreshIcons();
   };
@@ -1714,16 +1918,22 @@
     document.body.classList.add("nav-open");
     navMenu.classList.add("open");
     navToggle.setAttribute("aria-expanded", "true");
-    navToggle.setAttribute("aria-label", "Close navigation menu");
+    navToggle.setAttribute("aria-label", currentLanguage === "vi" ? "Đóng điều hướng" : "Close navigation menu");
     navToggle.innerHTML = '<i data-lucide="x" aria-hidden="true"></i>';
     refreshIcons();
   };
 
+  const backTop = document.querySelector(".back-top");
+  const researchSection = document.getElementById("research");
   const setScrolledState = () => {
     if (header) {
       const distance = root.scrollHeight - window.innerHeight;
       const ratio = distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0;
       header.style.setProperty("--progress", ratio);
+      const research = researchSection.getBoundingClientRect();
+      const overPaper = innerWidth < 1240 && research.top < innerHeight && research.bottom > innerHeight - 90;
+      backTop.hidden = scrollY < innerHeight || overPaper;
+      backTop.style.setProperty("--read", ratio * 360 + "deg");
       if (scrollY > 60) header.classList.add("scrolled");
       else if (scrollY < 40) header.classList.remove("scrolled");
     }
@@ -1758,6 +1968,15 @@
       return sectionTop <= activationPoint ? item : current;
     }, trackedSections[0]);
 
+    if (activeItem.navId === "research") {
+      const links = document.querySelectorAll(".research-index a");
+      const current = Array.from(paperList.children).filter(card =>
+        card.getBoundingClientRect().top < Math.max(180, innerHeight * .32)).pop();
+      links.forEach(link => {
+        if (current && link.hash === "#" + current.id) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
     const atBottom = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
     setActiveLink(atBottom ? "contact" : activeItem.navId);
   };
@@ -1833,6 +2052,131 @@
     return trigger;
   };
 
+  const initTools = () => {
+    const cv = document.getElementById("cv-dialog");
+    const search = document.getElementById("search-dialog");
+    const input = search.querySelector("input");
+    const results = search.querySelector(".search-results");
+    const cvLinks = [...document.querySelectorAll(".hero-copy a[download]")];
+    const preview = cv.querySelector(".cv-preview");
+    const showCV = link => {
+      const title = link.querySelector("strong").textContent;
+      cv.querySelector("h2").textContent = title;
+      cv.querySelectorAll("a").forEach(a => { a.href = link.href; });
+      const frame = element("iframe");
+      frame.title = title;
+      frame.src = link.href;
+      preview.replaceChildren(frame);
+      cv.showModal();
+    };
+    cv.addEventListener("close", () => preview.replaceChildren());
+    document.querySelectorAll("[data-cv-dropdown] a").forEach(link => {
+      link.addEventListener("click", e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        closeCvMenu()?.focus({preventScroll: true});
+        if (navMenu.classList.contains("open")) {
+          closeNav();
+          navToggle.focus();
+        }
+        showCV(link);
+      });
+    });
+    [search, cv].forEach(dialog => {
+      dialog.querySelector("[data-dismiss]").onclick = () => dialog.close();
+      dialog.onclick = event => {
+        if (event.target !== dialog) return;
+        const box = dialog.getBoundingClientRect();
+        if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+      };
+    });
+    const normalize = str => str.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replaceAll("đ", "d");
+    let commands = [];
+    const filter = () => {
+      const query = normalize(input.value.trim()).split(/\s+/);
+      results.replaceChildren();
+      commands.forEach(([name, action]) => {
+        if (!query.every(word => normalize(name).includes(word))) return;
+        const button = element("button", "", name);
+        button.type = "button";
+        button.onclick = () => {
+          search.close();
+          action();
+        };
+        results.append(button);
+      });
+      if (!results.children.length) results.append(element("p", "", t("empty")));
+      results.scrollTop = 0;
+    };
+    const jump = node => () => {
+      if (node.id) location.hash = node.id;
+      node.scrollIntoView({block: "start"});
+      node.tabIndex = -1;
+      node.focus({preventScroll: true});
+    };
+    const showSearch = () => {
+      if (!lightbox.hidden || !detailModal.hidden || document.querySelector("dialog[open],.orbit-player.expanded")) return;
+      if (navMenu.classList.contains("open")) {
+        closeNav();
+        navToggle.focus();
+      }
+      closeCvMenu();
+      commands = [
+        ...siteData.papers.map(item => [item.short + " · " + item.titleEn, jump(document.getElementById("research-" + item.slug))]),
+        ...cvLinks.map(link => [link.querySelector("strong").textContent, () => showCV(link)]),
+        ...allSections.map(section => [section.querySelector("h1,h2").textContent, jump(section)]),
+        ...[...projectGrid.children].map(card => [card.querySelector("h3").textContent, jump(card)]),
+        ...galleryItems.map((item, i) => [localized(item, "captionEn", "captionVi") || item.alt, () => openLightbox(i)])
+      ];
+      input.value = "";
+      filter();
+      search.showModal();
+      input.focus();
+    };
+    document.querySelectorAll(".search-launch").forEach(button => { button.onclick = showSearch; });
+    document.addEventListener("keydown", e => {
+      if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== "k") return;
+      e.preventDefault();
+      if (search.open) search.close();
+      else showSearch();
+    });
+    input.addEventListener("input", filter);
+    search.addEventListener("keydown", e => {
+      const active = document.activeElement;
+      if (e.key === "Enter" && active === input) {
+        e.preventDefault();
+        results.querySelector("button")?.click();
+      }
+      if (!["ArrowUp","ArrowDown"].includes(e.key)) return;
+      e.preventDefault();
+      if (e.key === "ArrowDown") (active === input ? results.querySelector("button") : active.nextElementSibling)?.focus();
+      else (active.previousElementSibling?.matches("button") ? active.previousElementSibling : input).focus();
+    });
+    document.querySelectorAll('#contact a[href^="mailto:"]').forEach(link => {
+      const button = element("button","copy-email",t("copy"));
+      button.type = "button";
+      button.dataset.i18n = "copy";
+      const address = link.href.slice(7);
+      button.setAttribute("aria-live","polite");
+      link.id = "email-" + address.split("@")[0];
+      button.setAttribute("aria-describedby", link.id);
+      let timer;
+      button.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(address);
+          button.textContent = t("copied");
+        } catch {
+          window.prompt(t("copy"), address);
+        }
+        clearTimeout(timer);
+        timer = setTimeout(() => {button.textContent = t("copy");}, 1800);
+      };
+      const row = element("div","email-row");
+      link.before(row);
+      row.append(link,button);
+    });
+  };
+
   const initCvDropdowns = () => {
     document.querySelectorAll("[data-cv-dropdown]").forEach((dropdown) => {
       const trigger = dropdown.querySelector("button");
@@ -1855,6 +2199,11 @@
   applyLanguage(currentLanguage);
   attachDetailTriggers();
   initCvDropdowns();
+  initTools();
+  if (location.hash.startsWith("#research-")) {
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:"instant"});
+    highlightPaper();
+  }
   refreshIcons();
   setScrolledState();
   setupActiveSectionObserver();
@@ -1866,6 +2215,7 @@
   document.addEventListener("visibilitychange", syncBackground);
   reduceMotion.addEventListener("change", () => {
     syncBackground();
+    updatePortraitAccessibility();
     setupRevealObserver();
   });
 
@@ -1875,9 +2225,7 @@
     if (active) positionIndicator(active);
   }).observe(navMenu);
 
-  themeToggle?.addEventListener("click", () => {
-    applyTheme(activeTheme === "dark" ? "light" : "dark");
-  });
+  themeToggle?.addEventListener("click", switchTheme);
 
   languageToggle?.addEventListener("click", () => {
     applyLanguage(currentLanguage === "en" ? "vi" : "en");
@@ -1932,6 +2280,7 @@
   });
 
   document.addEventListener("keydown", (event) => {
+    if (document.querySelector("dialog[open]")) return;
     if (detailModal && !detailModal.hidden && lightbox.hidden) {
       trapFocus(event, detailPanel);
     }

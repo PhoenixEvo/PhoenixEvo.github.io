@@ -18,10 +18,10 @@
   <meta name="author" content="Nguyen Nhat Phat (Nhat-Phat Nguyen)">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/x-icon" href="./assets/images/favicon/favicon.ico">
-  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon/favicon.svg">
   <link rel="icon" type="image/png" sizes="96x96" href="./assets/images/favicon/favicon-96x96.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/favicon/apple-touch-icon.png">
   <link rel="manifest" href="./assets/images/favicon/site.webmanifest">
+  <meta name="date" content="2026-12-12">
   <meta name="theme-color" content="#0ea5e9">
   <link rel="canonical" href="https://nhatphat.cv/">
 
@@ -47,10 +47,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://api.fontshare.com">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Lora:ital,wght@0,400;0,700;1,400&amp;family=Noto+Sans:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./print.css" media="print">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
@@ -60,7 +58,7 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Nguyen Nhat Phat",
-    "alternateName": "Nguyễn Nhật Phát",
+    "alternateName": ["Nguyễn Nhật Phát", "Nhat-Phat Nguyen"],
     "url": "https://nhatphat.cv/",
     "image": "https://nhatphat.cv/assets/images/profile.webp",
     "email": [
@@ -70,11 +68,6 @@
     "jobTitle": "B.Eng. Student in Information Technology, specializing in Artificial Intelligence",
     "description": "AI and Computer Vision researcher specializing in 3D Gaussian Splatting and medical image analysis.",
     "affiliation": {
-      "@type": "EducationalOrganization",
-      "name": "HCMC University of Technology and Engineering",
-      "url": "https://hcmute.edu.vn/"
-    },
-    "alumniOf": {
       "@type": "EducationalOrganization",
       "name": "HCMC University of Technology and Engineering",
       "url": "https://hcmute.edu.vn/"
@@ -112,6 +105,7 @@
 
       <div class="nav-menu" id="nav-menu" data-nav-menu>
         <span class="nav-indicator" aria-hidden="true"></span>
+        <button type="button" class="search-launch" data-i18n="search">Search portfolio</button>
         <a class="nav-link" href="#home" data-i18n="nav.home">Home</a>
         <a class="nav-link" href="#news" data-i18n="nav.news">News</a>
         <a class="nav-link" href="#about" data-i18n="nav.about">About</a>
@@ -162,17 +156,17 @@
   <main id="main">
     <section class="hero section-hero section-anchor" id="home">
       <div class="hero-video-bg" aria-hidden="true">
-        <video class="hero-video--dark"
-          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260217_030345_246c0224-10a4-422c-b324-070b7c0eceda.mp4"
+        <video class="hero-video--dark" data-scene="dark"
+          data-original="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260217_030345_246c0224-10a4-422c-b324-070b7c0eceda.mp4"
           loop muted playsinline preload="none"></video>
-        <video class="hero-video--light"
-          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260228_065522_522e2295-ba22-457e-8fdb-fbcd68109c73.mp4"
+        <video class="hero-video--light" data-scene="light"
+          data-original="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260228_065522_522e2295-ba22-457e-8fdb-fbcd68109c73.mp4"
           loop muted playsinline preload="none"></video>
         <div class="hero-video-overlay" aria-hidden="true"></div>
       </div>
       <canvas id="starry-canvas" aria-hidden="true"></canvas>
       <div class="hero-inner">
-        <div class="hero-portrait">
+        <div class="hero-portrait" role="button" tabindex="0" aria-label="Animate portrait">
           <svg class="avatar-art" aria-hidden="true" focusable="false" viewBox="0 0 520 470">
             <defs>
               <linearGradient id="avatar-ivory" x1="0" y1="0" x2=".92" y2="1">
@@ -307,6 +301,7 @@
                   <path d="M469 189C435 235 473 313 379 372 C411 355 439 330 449 280 Q456 218 469 189 M463 220Q473 270 450 319Q472 291 463 220" fill="#79eeff"/>
                   <path d="M172 433C229 390 362 444 424 338" stroke="#7cfaff" stroke-width="1.5" fill="none"/>
                   <path d="M177 427C138 452 118 420 90 437C108 412 147 454 177 427Z" fill="url(#avatar-ice)"/>
+                  <path class="plume-glint" pathLength="100" style="--lag:0s" d="M129 299C208 434 414 418 441 295C453 244 451 209 474 181"/>
                 </g>
                 <g class="mid-tail">
                   <path d="M131 297C162 382 269 369 316 371 C410 377 447 332 454 289 Q453 383 390 396 Q437 389 461 368 C419 427 328 397 282 386 C224 374 150 374 131 297Z" fill="url(#avatar-cobalt)"/>
@@ -316,8 +311,9 @@
                   <path d="M377 396Q425 417 473 363Q433 403 377 396" fill="#b3ffff"/>
                   <path d="M396 366Q431 345 443 318C437 352 409 363 396 366Z" fill="#bdefff"/>
                   <g transform="translate(420 390) rotate(-20)">
-                    <use href="#avatar-plume-eye"/>
+                    <use href="#avatar-plume-eye" style="--lag:0.15s"/>
                   </g>
+                  <path class="plume-glint" pathLength="100" style="--lag:0.15s" d="M128 295C181 390 229 359 278 373S363 407 420 390"/>
                 </g>
                 <g class="drop-tail">
                   <path d="M98 247C91 339 200 368 239 382C286 400 293 453 354 422C327 453 290 446 263 421C227 388 225 378 180 362Q102 337 98 247" fill="url(#avatar-stream)"/>
@@ -328,11 +324,13 @@
                   <path d="M121 402Q152 369 191 390Q163 386 148 398Q126 417 102 413Z" fill="#177fff"/>
                   <path d="M140 396 Q159 378 178 388 Q154 384 140 396" fill="#c1ffff"/>
                   <g transform="translate(308 431) rotate(12) scale(.82)">
-                    <use href="#avatar-plume-eye"/>
+                    <use href="#avatar-plume-eye" style="--lag:0.38s"/>
                   </g>
                   <g transform="translate(127 394) rotate(158) scale(.85)">
-                    <use href="#avatar-plume-eye"/>
+                    <use href="#avatar-plume-eye" style="--lag:0.59s"/>
                   </g>
+                  <path class="plume-glint" pathLength="100" style="--lag:0.38s" d="M100 264Q121 340 188 355C255 372 262 429 308 431"/>
+                  <path class="plume-glint" pathLength="100" style="--lag:0.59s" d="M100 279Q116 342 181 367Q145 377 127 394"/>
                 </g>
               </g>
               <!-- Feathered neck and long swept crest -->
@@ -414,7 +412,7 @@
             <a class="research-cta" href="#research" data-i18n="hero.research">View Research</a>
             <div class="cv-dropdown cv-dropdown--hero" data-cv-dropdown>
               <button class="cv-hero-btn" type="button" aria-expanded="false" aria-haspopup="true">
-                <i data-lucide="file-text" aria-hidden="true"></i><span data-i18n="hero.link.cv">Download CV</span>
+                <i data-lucide="file-text" aria-hidden="true"></i><span data-i18n="cv.view">View CV</span>
                 <i data-lucide="chevron-down" class="cv-chevron" aria-hidden="true"></i>
               </button>
               <div class="cv-dropdown__menu" role="menu">
@@ -465,9 +463,10 @@
           </div>
         </div>
       </div>
-      <a class="scroll-cue" href="#news"><span class="sr-only" data-i18n="nav.news">News</span></a>
+      <a class="scroll-cue" href="#featured"><span class="sr-only" data-i18n="orbit.featured">Featured research</span></a>
     </section>
     <div class="stats container" data-stats></div>
+    <section class="container spotlight reveal" id="featured" aria-labelledby="featured-title"></section>
 
     <section class="section section-anchor" id="news" aria-labelledby="news-title">
       <div class="container">
@@ -569,6 +568,7 @@
           <p class="section-note" data-i18n="research.supervisor_note">† Corresponding author is also the research supervisor.</p>
         </div>
 
+        <nav class="research-index"></nav>
         <div class="paper-list" id="paper-list"></div>
         <p class="section-note" data-i18n="research.corresponding_note">* corresponding author · † research supervisor</p>
       </div>
@@ -719,6 +719,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <p><strong>Nguyen Nhat Phat</strong> <span data-i18n="footer.role">- AI & Computer Vision Researcher</span></p>
+      <button type="button" class="search-launch" data-i18n="find">Search portfolio (Ctrl + K)</button>
       <nav aria-label="Footer navigation">
         <a href="#home" data-i18n="nav.home">Home</a>
         <a href="#education" data-i18n="nav.education">Education</a>
@@ -728,10 +729,21 @@
         <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
       <p>&copy; 2026 Nguyen Nhat Phat. <span data-i18n="footer.rights">All rights reserved.</span></p>
-      <p class="footer-updated"><span data-i18n="footer.updated">Last updated:</span> <time datetime="2026-06-01">June 2026</time></p>
+      <p class="footer-updated"><span data-i18n="footer.updated">Last updated:</span> <time datetime="2026-12-12">12 Dec 2026</time></p>
     </div>
   </footer>
 
+  <a href="#home" class="back-top" hidden><span data-i18n="top">Top</span></a>
+  <dialog class="tool-dialog" id="search-dialog" aria-labelledby="search-title">
+    <header><h2 id="search-title" data-i18n="search">Search portfolio</h2><button type="button" data-dismiss data-i18n="dismiss">Close</button></header>
+    <input type="search" aria-labelledby="search-title" autocomplete="off" autofocus>
+    <div class="search-results"></div>
+  </dialog>
+  <dialog class="tool-dialog" id="cv-dialog" aria-labelledby="cv-title">
+    <header><h2 id="cv-title">CV</h2><button type="button" data-dismiss data-i18n="dismiss">Close</button></header>
+    <div class="cv-actions"><a target="_blank" rel="noopener" data-i18n="open.pdf">Open PDF</a><a download data-i18n="hero.link.cv">Download CV</a></div>
+    <div class="cv-preview"></div>
+  </dialog>
   <div class="detail-modal" data-detail-modal hidden>
     <div class="detail-modal__backdrop" data-modal-close></div>
     <section class="detail-modal__panel" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title"
@@ -812,6 +824,7 @@
     </div>
   </template>
   <script src="./data.js"></script>
+  <script src="./ct-viewer.js" defer></script>
   <script src="./main.js" defer></script>
 </body>
 

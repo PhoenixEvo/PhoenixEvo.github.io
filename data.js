@@ -718,8 +718,11 @@ const SiteData = {
     },
   },
 
+  featuredResearch: "adp",
   papers: [
     {
+      slug: "emovis", short: "EmoViS", venueShort: "AMI 2027",
+      milestone: { date: "Dec 2026", en: "Accepted at AMI 2027", vi: "Được chấp nhận tại AMI 2027" },
       status: "accepted",
       summaryEn: "On ViGoEmotions, adding a fixed emoji branch to ViSoBERT did not significantly change Macro-F1 or mean average precision under either loss function.",
       summaryVi: "Trên ViGoEmotions, việc thêm nhánh emoji cố định vào ViSoBERT không làm thay đổi có ý nghĩa thống kê Macro-F1 hay mAP với cả hai hàm mất mát.",
@@ -753,6 +756,11 @@ const SiteData = {
       codeAriaLabel: "View code for EmoViS"
     },
     {
+      preview: "./assets/projects/bicycle-feature.webp",
+      roleEn: "First author and oral presenter at GTSD 2026",
+      roleVi: "Tác giả thứ nhất, trực tiếp báo cáo tại GTSD 2026",
+      slug: "adp", short: "ADP", venueShort: "GTSD 2026",
+      milestone: { date: "Jul 2026", en: "Presented at GTSD 2026", vi: "Báo cáo tại GTSD 2026" },
       status: "accepted",
       summaryEn: "ADP uses local density to prune redundant Gaussians. Halving the count reduced mean PSNR by 0.073 dB across nine Mip-NeRF 360 scenes.",
       summaryVi: "ADP dùng mật độ cục bộ để loại Gaussian dư thừa. Khi giảm một nửa số Gaussian, PSNR trung bình giảm 0,073 dB trên chín cảnh Mip-NeRF 360.",
@@ -800,17 +808,17 @@ const SiteData = {
       codeAriaLabel: "View code for Adaptive Density Pruning"
     },
     {
+      slug: "ct", short: "3DGS-RES", venueShort: "Preprint",
+      milestone: { date: "2026", en: "3DGS-RES · CT interpolation preprint", vi: "3DGS-RES · Bản thảo nội suy CT" },
       status: "preprint",
-      summaryEn: "Residual 3D Gaussian splatting reconstructs missing CT slices without external training data. Clamped cubic interpolation still led on 10 of 18 primary tests.",
-      summaryVi: "3D Gaussian Splatting phần dư tái tạo lát cắt CT mà không cần dữ liệu huấn luyện ngoài. Nội suy bậc ba có giới hạn vẫn tốt hơn trong 10/18 kiểm định chính.",
+      summaryEn: "3DGS-RES reconstructs missing CT slices without external training data. Clamped cubic interpolation still led on 10 of 18 primary tests.",
+      summaryVi: "3DGS-RES tái tạo lát cắt CT mà không cần dữ liệu huấn luyện ngoài. Nội suy bậc ba có giới hạn vẫn tốt hơn trong 10/18 kiểm định chính.",
       results: {
-        contextEn: "PSNR on 21 held-out CT scans",
-        contextVi: "PSNR trên 21 ca CT kiểm thử độc lập",
-        controlEn: "Slice spacing factor", controlVi: "Hệ số giãn lát cắt",
-        options: ["2×", "3×", "4×"],
-        labelsEn: ["Residual 3DGS", "Clamped cubic"],
-        labelsVi: ["3DGS phần dư", "Bậc ba có giới hạn"],
-        rows: [["42.62 dB", "43.06 dB"], ["38.61 dB", "38.74 dB"], ["36.20 dB", "36.31 dB"]]
+        contextEn: "PSNR on 21 held-out CT scans at 3× slice spacing",
+        contextVi: "PSNR trên 21 ca CT kiểm thử độc lập ở hệ số giãn lát cắt 3×",
+        labelsEn: ["3DGS-RES", "Clamped cubic"],
+        labelsVi: ["3DGS-RES", "Bậc ba có giới hạn"],
+        rows: [["38.61 dB", "38.74 dB"]]
       },
       titleEn: "Self-Supervised CT Through-Plane Interpolation via Residual 3D Gaussian Splatting",
       titleVi: "Self-Supervised CT Through-Plane Interpolation via Residual 3D Gaussian Splatting",
@@ -828,10 +836,12 @@ const SiteData = {
       links: { code: "https://github.com/PhoenixEvo/ct-slice-interpolation-3dgs", pdf: null },
       image: "./assets/projects/3DGS-Res.webp",
       imageSize: [3038, 1179],
-      imageAlt: "CT slice interpolation via 3D Gaussian Splatting",
-      codeAriaLabel: "View code for CT interpolation research"
+      imageAlt: "3DGS-RES method for CT slice interpolation",
+      codeAriaLabel: "View 3DGS-RES code"
     },
     {
+      slug: "retinal", short: "Retinal", venueShort: "HCMUTE",
+      milestone: { date: "2024", en: "Retinal vessel segmentation", vi: "Phân đoạn mạch máu võng mạc" },
       status: "defended",
       results: {
         contextEn: "Mean Dice scores from the research poster",
