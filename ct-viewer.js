@@ -3,9 +3,15 @@
 window.createCTViewer = function (language) {
   const vi = language === "vi";
   const samples = [
-    { id: 2, z: 257, psnr: [40.44, 40.38] },
-    { id: 16, z: 344, psnr: [43.77, 43.26] },
-    { id: 0, z: 37, psnr: [28.72, 28.72] }
+    { id: 2, z: 257, psnr: { cubic: 40.44, res: 40.38 } },
+    { id: 16, z: 344, psnr: { cubic: 43.77, res: 43.26 } },
+    { id: 0, z: 37, psnr: { cubic: 28.72, res: 28.72 } }
+  ];
+  const names = { gt: vi ? "Ảnh gốc" : "Ground Truth", cubic: "Cubic", res: "3DGS-RES" };
+  const pairs = [
+    ["gt", "res"],
+    ["gt", "cubic"],
+    ["cubic", "res"]
   ];
   const container = document.createElement("div");
   container.className = "ct-launch";
@@ -30,6 +36,10 @@ window.createCTViewer = function (language) {
           <button type="button" data-mode="map"></button>
           <button type="button" data-zoom-ct aria-pressed="false">${vi ? "Phóng 2×" : "2× zoom"}</button>
         </div>
+        <label class="ct-pair">
+          ${vi ? "Cặp so sánh" : "Comparison pair"}
+          <select data-pair></select>
+        </label>
         <div class="ct-scroll">
           <div class="compare-stage ct-stage">
             <img alt="">
@@ -54,12 +64,21 @@ window.createCTViewer = function (language) {
   const stage = find(".ct-stage");
   const sample = find("[data-case]");
   const plane = find("[data-plane]");
+  const pair = find("[data-pair]");
   const split = find(".ct-stage input");
   const status = find("[role=status]");
   const zoom = find("[data-zoom-ct]");
   const expand = find("[data-full]");
   let mode = "split";
   samples.forEach(({id}) => sample.add(new Option(id)));
+  pairs.forEach(([left, right]) => {
+    pair.add(new Option(names[left] + (vi ? " và " : " vs ") + names[right], left + "-" + right));
+  });
+  const updateSplit = () => {
+    const [left, right] = pairs[pair.selectedIndex];
+    stage.style.setProperty("--split", split.value + "%");
+    split.setAttribute("aria-valuetext", names[left] + " " + split.value + "%, " + names[right] + " " + (100 - split.value) + "%");
+  };
   const draw = () => {
     const item = samples[sample.selectedIndex];
     const axis = plane.value.toLowerCase();
@@ -68,9 +87,13 @@ window.createCTViewer = function (language) {
     const path = "./assets/projects/ct/" + item.id + "-" + axis;
     const pos = axial ? "z = " + item.z : axis === "coronal" ? "y = 256" : "x = 256";
     const diff = axial ? (vi ? "Sai số" : "Errors") : (vi ? "Chênh lệch" : "Difference");
-    find('[data-mode="map"]').textContent = diff;
-    container.querySelectorAll("[data-mode]").forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.mode === mode)));
+    find('button[data-mode="map"]').textContent = diff;
+    container.querySelectorAll("button[data-mode]").forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.mode === mode)));
     split.hidden = find(".compare-line").hidden = mode !== "split";
+    pair.parentElement.hidden = mode !== "split";
+    const [left, right] = pairs[pair.selectedIndex];
+    stage.dataset.comparison = pair.value;
+    updateSplit();
     const image = find("img");
     const source = path + (map ? "-map" : "") + ".webp";
     stage.dataset.mode = mode;
@@ -78,15 +101,20 @@ window.createCTViewer = function (language) {
     image.onerror = () => { status.textContent = vi ? "Không tải được hình." : "Image unavailable."; };
     if (image.getAttribute("src") !== source) image.src = source;
     stage.style.setProperty("--image", map ? "none" : 'url("' + path + '.webp")');
-    const caption = mode === "gt" ? (vi ? "Ảnh gốc" : "Ground truth") :
+    const caption = mode === "gt" ? names.gt :
       map ? (axial ? "10× |Cubic − GT|   /   10× |3DGS-RES − GT|" : "10× |3DGS-RES − Cubic|") :
-      (vi ? "Trái: Cubic  /  Phải: 3DGS-RES" : "Left: Cubic  /  Right: 3DGS-RES");
+      (vi ? "Trái: " : "Left: ") + names[left] + (vi ? "  /  Phải: " : "  /  Right: ") + names[right];
     image.alt = plane.value + " · " + pos + " · " + caption;
-    status.textContent = pos + " · " + caption + (axial && mode === "split" ? " · PSNR " + item.psnr.map(n => n.toFixed(2)).join(" / ") + " dB" : "");
+    status.textContent = pos + " · " + caption;
+    if (axial && mode === "split") {
+      const scores = [left, right].filter(key => key !== "gt")
+        .map(key => names[key] + " " + item.psnr[key].toFixed(2) + " dB");
+      status.append(document.createElement("br"), "PSNR " + (vi ? "so với ảnh gốc" : "vs GT") + " · " + scores.join(" / "));
+    }
   };
-  split.oninput = () => stage.style.setProperty("--split", split.value + "%");
-  sample.onchange = plane.onchange = draw;
-  container.querySelectorAll("[data-mode]").forEach(btn => {
+  split.oninput = updateSplit;
+  sample.onchange = plane.onchange = pair.onchange = draw;
+  container.querySelectorAll("button[data-mode]").forEach(btn => {
     btn.onclick = () => { mode = btn.dataset.mode; draw(); };
   });
   zoom.onclick = () => {

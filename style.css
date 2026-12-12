@@ -3036,16 +3036,27 @@ body:has(.tool-dialog[open]) { overflow: hidden; }
 .ct-body { margin: 0 auto; padding: .75rem; text-align: center; font-size: var(--text-sm); }
 .ct-controls { margin-bottom: .55rem; gap: .45rem; justify-content: center; }
 .ct-controls select { color: var(--color-text); }
+.ct-pair:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  margin-bottom: .65rem;
+}
+.ct-pair select { max-width: 100%; color: var(--color-text); }
 .ct-scroll { overflow: auto; max-height: 54dvh; background: #070911; border-radius: .6rem; overscroll-behavior: contain; }
 .ct-tool.full .ct-scroll { max-height: 72dvh; }
 .ct-stage { width: min(100%,54dvh); margin: auto; border-radius: 0; }
 .ct-tool.full .ct-stage { width: min(100%,72dvh); }
 .ct-stage:focus-within { outline-offset: -3px; }
 .ct-stage img { position: absolute; top: 0; left: -200%; max-width: none; width: 300%; height: 100%; }
+.ct-stage[data-mode="split"][data-comparison="gt-cubic"] img { left: -100%; }
 .ct-stage[data-mode="split"]::after {
-  content: ""; position: absolute; inset: 0; background: var(--image) center / 300% 100% no-repeat;
+  content: ""; position: absolute; inset: 0; background: var(--image) left center / 300% 100% no-repeat;
   clip-path: inset(0 calc(100% - var(--split)) 0 0); pointer-events: none;
 }
+.ct-stage[data-mode="split"][data-comparison="cubic-res"]::after { background-position: center; }
 .ct-stage[data-mode="gt"] img { left: 0; }
 .ct-stage[data-mode="map"] { width: min(100%, 82dvh); }
 .ct-stage[data-mode="map"] img { width: 100%; left: 0; }
@@ -3057,6 +3068,6 @@ body:has(.tool-dialog[open]) { overflow: hidden; }
 .ct-body [role="status"] { margin: .65rem 0; font-variant-numeric: tabular-nums; }
 @media (max-width: 600px) {
   .ct-controls { gap: .25rem; }
-  .ct-controls :is(button,select), .ct-controls label { font-size: .77rem; }
+  .ct-controls :is(button,select), .ct-controls label, .ct-pair, .ct-pair select { font-size: .77rem; }
   .ct-controls :is(button,select) { padding: .3rem .5rem; }
 }
