@@ -1,5 +1,13 @@
 // Edit this file to update portfolio content. No other file needs changing.
 
+const ccuPhotos = [
+  "./assets/experiences/ccu-2026/campus.webp",
+  "./assets/experiences/ccu-2026/building.webp",
+  "./assets/experiences/ccu-2026/workspace.webp",
+  "./assets/experiences/ccu-2026/robot-arm.webp",
+  "./assets/experiences/ccu-2026/pier.webp"
+];
+
 const SiteData = {
   news: [
     {
@@ -8,6 +16,14 @@ const SiteData = {
       dateVi: "12/2026",
       en: "Our paper \"EmoViS: Emoji-Augmented ViSoBERT for Fine-Grained Multi-Label Emotion Recognition in Vietnamese Social Media Text\" has been accepted to the International Conference on Autonomous Machine Intelligence (AMI 2027, Springer CCIS).",
       vi: "Bài báo \"EmoViS: Emoji-Augmented ViSoBERT for Fine-Grained Multi-Label Emotion Recognition in Vietnamese Social Media Text\" đã được chấp nhận tại Hội nghị Quốc tế về Trí tuệ Máy Tự chủ (AMI 2027, Springer CCIS).",
+      extra: false
+    },
+    {
+      datetime: "2026-10",
+      dateEn: "Oct 2026",
+      dateVi: "10/2026",
+      en: "I joined Prof. Wen-Nung Lie’s lab at National Chung Cheng University for a computer vision internship through the Taiwan Experience Education Program (TEEP).",
+      vi: "Tôi bắt đầu thực tập nghiên cứu về thị giác máy tính tại phòng thí nghiệm của GS. Wen-Nung Lie ở Đại học Quốc lập Trung Chính theo chương trình Taiwan Experience Education Program (TEEP).",
       extra: false
     },
     {
@@ -126,6 +142,36 @@ const SiteData = {
 
   experiences: [
     {
+      detailId: "ccu-teep",
+      featured: true,
+      logo: "./assets/experiences/ccu-2026/ccu-logo.webp",
+      coverImage: ccuPhotos[0],
+      en: {
+        type: "Internship",
+        status: "Ongoing",
+        title: "Research Intern",
+        org: "National Chung Cheng University (CCU)",
+        lab: "520 Multimedia Laboratory · Department of Electrical Engineering",
+        period: "Oct 2026 – Present",
+        location: "Chiayi, Taiwan",
+        desc: "I study computer vision under the supervision of Prof. Wen-Nung Lie through the Taiwan Experience Education Program (TEEP).",
+        linkLabel: "Visit laboratory",
+        tags: ["Computer Vision", "Scholarship", "International"]
+      },
+      vi: {
+        type: "Thực tập",
+        status: "Đang thực tập",
+        title: "Thực tập sinh nghiên cứu",
+        org: "Đại học Quốc lập Trung Chính (CCU)",
+        lab: "Phòng thí nghiệm Đa phương tiện 520 · Khoa Kỹ thuật Điện",
+        period: "10/2026 – Hiện tại",
+        location: "Gia Nghĩa, Đài Loan",
+        desc: "Trong khuôn khổ chương trình Taiwan Experience Education Program (TEEP), tôi nghiên cứu về thị giác máy tính dưới sự hướng dẫn của GS. Wen-Nung Lie.",
+        linkLabel: "Trang phòng thí nghiệm",
+        tags: ["Thị giác máy tính", "Học bổng", "Quốc tế"]
+      }
+    },
+    {
       detailId: "bmw-program",
       logo: null,
       coverImage: "./assets/experiences/bmw-2026/bmw26-2.webp",
@@ -147,6 +193,7 @@ const SiteData = {
     },
     {
       detailId: "youth-union",
+      compact: true,
       logo: null,
       coverImage: "./assets/awards/outstanding-research-26-2.webp",
       tags: ["Leadership", "Communication", "Student Activities"],
@@ -167,6 +214,7 @@ const SiteData = {
     },
     {
       detailId: "volunteer-community",
+      compact: true,
       logo: null,
       coverImage: "./assets/experiences/volunteer-community/tsmt-volunteer.webp",
       tags: ["Volunteerism", "Community Service", "Sports"],
@@ -413,6 +461,25 @@ const SiteData = {
         organization: "Khoa Đào tạo Tiên tiến (FAE), HCMUTE",
         date: "Tháng 04/2026",
         description: "Được vinh danh Sinh viên Xuất sắc trong Nghiên cứu Khoa học bởi Khoa Đào tạo Tiên tiến (FAE) cho năm học 2024-2025, ghi nhận đóng góp trong lĩnh vực AI và Thị giác máy tính."
+      }
+    },
+    "ccu-teep": {
+      images: ccuPhotos,
+      loopGallery: true,
+      link: "https://wnlie.ccu.edu.tw/",
+      en: {
+        title: "Research Internship at CCU",
+        organization: "National Chung Cheng University · 520 Multimedia Laboratory · Department of Electrical Engineering · Chiayi, Taiwan",
+        date: "Oct 2026 – Present · Expected completion in Jan 2027",
+        description: "I’m conducting computer vision research with Prof. Wen-Nung Lie at CCU. My 17-week internship is supported by a scholarship from Taiwan’s Ministry of Education through the Taiwan Experience Education Program (TEEP).",
+        tags: ["Computer Vision", "Scholarship"]
+      },
+      vi: {
+        title: "Thực tập nghiên cứu tại CCU",
+        organization: "Đại học Quốc lập Trung Chính · Phòng thí nghiệm Đa phương tiện 520 · Khoa Kỹ thuật Điện · Gia Nghĩa, Đài Loan",
+        date: "10/2026 – Hiện tại · Dự kiến kết thúc vào tháng 01/2027",
+        description: "Tôi nghiên cứu về thị giác máy tính tại CCU dưới sự hướng dẫn của GS. Wen-Nung Lie. Kỳ thực tập kéo dài 17 tuần với học bổng của Bộ Giáo dục Đài Loan thông qua chương trình Taiwan Experience Education Program (TEEP).",
+        tags: ["Thị giác máy tính", "Học bổng"]
       }
     },
     "bmw-program": {
@@ -948,6 +1015,36 @@ const SiteData = {
   ],
 
   gallery: [
+    {
+      src: ccuPhotos[0],
+      alt: "Nhat-Phat Nguyen on the CCU campus in Chiayi",
+      captionEn: "Research internship · National Chung Cheng University, Taiwan",
+      captionVi: "Thực tập nghiên cứu · Đại học Quốc lập Trung Chính, Đài Loan"
+    },
+    {
+      src: ccuPhotos[1],
+      alt: "Nhat-Phat Nguyen in front of a campus building at CCU",
+      captionEn: "National Chung Cheng University · Chiayi, Taiwan",
+      captionVi: "Đại học Quốc lập Trung Chính · Gia Nghĩa, Đài Loan"
+    },
+    {
+      src: ccuPhotos[2],
+      alt: "Intern working at a desk with a laptop and a monitor",
+      captionEn: "My workspace at the 520 Multimedia Laboratory · CCU",
+      captionVi: "Góc làm việc của tôi tại Phòng thí nghiệm Đa phương tiện 520 · CCU"
+    },
+    {
+      src: ccuPhotos[3],
+      alt: "A robotic arm mounted on a laboratory workbench",
+      captionEn: "Robotic arm in the lab · CCU",
+      captionVi: "Cánh tay robot trong phòng thí nghiệm · CCU"
+    },
+    {
+      src: ccuPhotos[4],
+      alt: "Two people standing under the wooden sign at Xuanguang Pier",
+      captionEn: "A visit to Xuanguang Pier · Taiwan",
+      captionVi: "Chuyến đi đến bến tàu Huyền Quang · Đài Loan"
+    },
     {
       src: "./assets/certificates/toeic-880.webp",
       alt: "TOEIC LR 880 Certificate Nguyen Nhat Phat",

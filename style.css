@@ -686,6 +686,21 @@ h3 {
   color: var(--color-text-muted);
 }
 
+.hero-internship {
+  display: block;
+  margin-top: var(--space-2);
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-wrap: balance;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+[data-theme="light"] .hero-internship { color: #07595c; }
+.hero-internship:hover { text-decoration-color: currentColor; }
+
 .hero-tagline {
   margin: 1.2rem 0 0;
   padding: 0.7rem 1rem;
@@ -1971,6 +1986,7 @@ tbody tr:last-child td {
 }
 
 .detail-modal[hidden],
+.detail-external[hidden],
 .lightbox[hidden] {
   display: none;
 }
@@ -2052,6 +2068,15 @@ tbody tr:last-child td {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
 }
+
+.detail-gallery--five {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.detail-gallery--five > button { grid-column: span 2; }
+.detail-gallery--five > button:nth-child(-n+2) { grid-column: span 3; }
+.detail-gallery--five > button:nth-child(n+3) img { aspect-ratio: 1; }
 
 .detail-meta {
   display: grid;
@@ -2584,14 +2609,16 @@ tbody tr:last-child td {
 
 /* Experience Cards */
 .experience-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-5);
 }
 
 .experience-card {
+  position: relative;
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
@@ -2606,13 +2633,13 @@ tbody tr:last-child td {
 }
 
 .experience-cover {
-  width: 100%;
-  aspect-ratio: 3 / 1;
+  position: relative;
   overflow: hidden;
-  border-bottom: 1px solid var(--color-border);
 }
 
 .experience-cover img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -2620,44 +2647,100 @@ tbody tr:last-child td {
   display: block;
 }
 
-.experience-card[data-detail-id="volunteer-community"] .experience-cover img {
+.experience-card--compact {
+  grid-column: auto;
+  grid-template-columns: 28% minmax(0, 1fr);
+}
+
+.experience-card--compact .experience-cover img {
   object-position: 50% 15%;
 }
 
 .experience-card__body {
   display: grid;
+  align-content: center;
+  min-width: 0;
   gap: var(--space-3);
   padding: var(--space-5);
 }
 
+.experience-card--featured {
+  grid-template-columns: 42% minmax(0, 1fr);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.experience-card--featured:is(:hover, :focus-within) {
+  border-color: #4389cd;
+  box-shadow: 0 10px 30px rgb(22 92 158 / 14%);
+}
+
+.experience-card--featured .experience-card__body {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.experience-card--featured .experience-cover img,
+:is(.detail-gallery, .cert-carousel__slide) img:is([src$="/ccu-2026/campus.webp"], [src$="/ccu-2026/building.webp"]) {
+  object-position: center bottom;
+  transform-origin: center bottom;
+}
+
 .experience-card__header {
   display: flex;
+  flex-direction: column;
   gap: var(--space-4);
   align-items: flex-start;
 }
 
 .experience-logo {
-  flex-shrink: 0;
-  width: 52px;
-  height: 52px;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface-soft);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: min(13rem, 100%);
+  aspect-ratio: 600 / 166;
+  border-radius: var(--radius-sm);
+  background: #fff;
 }
 
 .experience-logo img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  padding: 6px;
+  padding: 4px;
 }
 
-.experience-card__meta {
-  flex: 1;
+.experience-type {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.experience-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--color-text-muted);
+}
+
+.experience-status::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  background: #19ae78;
+  border-radius: 50%;
+}
+
+@keyframes internshipPulse {
+  50% { box-shadow: 0 0 0 5px rgb(25 174 120 / 18%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .experience-status::before { animation: internshipPulse 2.4s ease-in-out infinite; }
+  .experience-card--featured .experience-cover img { transition: transform 500ms ease; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .experience-card--featured:hover .experience-cover img { transform: scale(1.04); }
 }
 
 .experience-card__meta h3 {
@@ -2667,22 +2750,65 @@ tbody tr:last-child td {
   line-height: 1.35;
 }
 
-.experience-org {
+.experience-card--featured h3 { font-size: var(--text-xl); }
+
+.experience-org,
+.experience-lab,
+.experience-period,
+.experience-desc {
   margin: 0;
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 
-.experience-desc {
+.experience-card--featured .experience-org {
+  font-size: var(--text-base);
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.experience-period { margin-top: var(--space-2); }
+
+.experience-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.experience-actions .detail-link {
   margin: 0;
-  color: var(--color-text-muted);
+  min-height: 2.5rem;
+}
+
+/* Extend the details button across the card, keeping the lab link independent. */
+.experience-actions .detail-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.experience-lab-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  color: var(--color-primary);
   font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+@media (max-width: 960px) {
+  .experience-card--compact { grid-column: 1 / -1; }
 }
 
 @media (max-width: 720px) {
-  .experience-cover {
-    aspect-ratio: 2 / 1;
-  }
+  .experience-list { gap: var(--space-3); }
+  .experience-card:not(.experience-card--compact) { grid-template-columns: minmax(0, 1fr); }
+  .experience-card:not(.experience-card--compact) .experience-cover { aspect-ratio: 16 / 9; }
+  .experience-card__body { padding: var(--space-4); }
+  .experience-card--compact .experience-card__body { gap: var(--space-2); padding: var(--space-3); }
+  .experience-logo { width: 11rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2857,7 +2983,9 @@ tbody tr:last-child td {
 }
 
 .modal-gallery__zoom-btn {
-  display: contents;
+  display: block;
+  min-width: 0;
+  border-radius: var(--radius-md);
   background: none;
   border: none;
   padding: 0;

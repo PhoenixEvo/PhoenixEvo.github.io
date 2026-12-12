@@ -133,6 +133,7 @@
       "hero.name": "Nguyen Nhat Phat",
       "hero.eyebrow": "AI & Computer Vision Researcher",
       "hero.title": "B.Eng. Student in Information Technology, specializing in Artificial Intelligence",
+      "hero.internship": "Currently a Research Intern at National Chung Cheng University, Taiwan",
       "hero.tagline": "Pursuing Computer Vision is like chasing the holy grail of perception — where optimization meets understanding.",
       "hero.link.email": "Email",
       "hero.link.personal_email": "Personal Email",
@@ -165,6 +166,7 @@
       "about.heading": "About",
       "about.statement": "My research focuses on efficient 3D scene understanding and medical image analysis — using geometry-aware deep learning to make visual AI systems more compact, accurate, and clinically useful.",
       "about.p1": "I am a final-year B.Eng. Student in Information Technology at HCMC University of Technology and Engineering, concentrating in Artificial Intelligence and Computer Vision. My academic work focuses on intelligent visual systems that can analyze, reconstruct, and reason about complex visual data.",
+      "about.internship": "I’m currently researching computer vision in Prof. Wen-Nung Lie’s lab at National Chung Cheng University, Taiwan, through the Taiwan Experience Education Program (TEEP).",
       "about.publish_name.before": "I publish under the name",
       "about.publish_name.after": ".",
       "about.p2": "My current research spans efficient 3D reconstruction with 3D Gaussian Splatting, geometry-aware model compression, and medical image analysis. I have completed independent research on adaptive density pruning for 3DGS and university research on retinal vessel segmentation using deep learning.",
@@ -197,7 +199,7 @@
       "projects.heading": "Projects",
       "status.research": "Research",
       "status.completed": "Completed",
-      "experience.kicker": "Academic Life",
+      "experience.kicker": "Academic & Professional Experience",
       "experience.heading": "Experience",
       "experience.exchange.type": "International Exchange",
       "experience.exchange.meta": "University of Ulsan, South Korea · January 2026",
@@ -307,6 +309,7 @@
       "hero.name": "Nguyễn Nhật Phát",
       "hero.eyebrow": "Nhà nghiên cứu AI & Thị giác máy tính",
       "hero.title": "Sinh viên B.Eng. ngành Công nghệ thông tin, chuyên ngành Trí tuệ nhân tạo",
+      "hero.internship": "Đang thực tập nghiên cứu tại Đại học Quốc lập Trung Chính, Đài Loan",
       "hero.tagline": "Dấn thân vào Thị giác Máy tính tựa như hành trình tìm kiếm chén thánh của tri giác — nơi tiến trình tối ưu tiến đến sự giác ngộ.",
       "hero.link.email": "Email",
       "hero.link.personal_email": "Email cá nhân",
@@ -339,6 +342,7 @@
       "about.heading": "Giới thiệu",
       "about.statement": "Hướng nghiên cứu của tôi tập trung vào hiểu cảnh 3D hiệu quả và phân tích ảnh y khoa — ứng dụng học sâu nhận thức hình học để làm cho các hệ thống AI thị giác gọn hơn, chính xác hơn và hữu ích hơn trong lâm sàng.",
       "about.p1": "Tôi là sinh viên năm cuối chương trình B.Eng. ngành Công nghệ thông tin tại HCMC University of Technology and Engineering, định hướng Trí tuệ nhân tạo và Thị giác máy tính. Công việc học thuật của tôi tập trung vào các hệ thống thị giác thông minh có khả năng phân tích, tái dựng và suy luận từ dữ liệu hình ảnh phức tạp.",
+      "about.internship": "Tôi đang thực tập nghiên cứu về thị giác máy tính tại phòng thí nghiệm của GS. Wen-Nung Lie ở Đại học Quốc lập Trung Chính, Đài Loan, theo chương trình Taiwan Experience Education Program (TEEP).",
       "about.publish_name.before": "Tôi công bố học thuật dưới tên",
       "about.publish_name.after": ".",
       "about.p2": "Nghiên cứu hiện tại của tôi xoay quanh tái dựng 3D hiệu quả với 3D Gaussian Splatting, nén mô hình dựa trên hình học, và phân tích ảnh y sinh. Tôi đã hoàn thành nghiên cứu độc lập về adaptive density pruning cho 3DGS và nghiên cứu cấp trường về phân đoạn mạch máu võng mạc bằng học sâu.",
@@ -371,7 +375,7 @@
       "projects.heading": "Dự án",
       "status.research": "Nghiên cứu",
       "status.completed": "Hoàn thành",
-      "experience.kicker": "Hoạt động học thuật",
+      "experience.kicker": "Kinh nghiệm học thuật và nghề nghiệp",
       "experience.heading": "Kinh nghiệm",
       "experience.exchange.type": "Trao đổi quốc tế",
       "experience.exchange.meta": "University of Ulsan, South Korea · Tháng 01/2026",
@@ -1270,17 +1274,15 @@
 
       const article = document.createElement("article");
       article.className = "experience-card detail-card";
-      article.dataset.detailId = experience.detailId;
-      article.tabIndex = 0;
-      article.setAttribute("role", "button");
-      article.setAttribute("aria-haspopup", "dialog");
+      if (experience.featured) article.classList.add("experience-card--featured");
+      if (experience.compact) article.classList.add("experience-card--compact");
 
       if (experience.coverImage) {
         const cover = document.createElement("div");
         cover.className = "experience-cover";
         const coverImage = document.createElement("img");
         coverImage.src = experience.coverImage;
-        coverImage.alt = copy.title;
+        coverImage.alt = "";
         coverImage.loading = "lazy";
         cover.append(coverImage);
         article.append(cover);
@@ -1296,7 +1298,7 @@
         logo.className = "experience-logo";
         const logoImage = document.createElement("img");
         logoImage.src = experience.logo;
-        logoImage.alt = `${copy.org} logo`;
+        logoImage.alt = "";
         logoImage.loading = "lazy";
         logoImage.addEventListener("error", () => logo.remove(), { once: true });
         logo.append(logoImage);
@@ -1308,15 +1310,17 @@
       const type = document.createElement("p");
       type.className = "experience-type";
       type.textContent = copy.type;
+      if (copy.status) type.append(element("span", "experience-status", copy.status));
       const title = document.createElement("h3");
       title.textContent = copy.title;
       const organization = document.createElement("p");
       organization.className = "experience-org";
-      organization.append(document.createTextNode(`${copy.org} · `));
-      const period = document.createElement("time");
-      period.textContent = copy.period;
-      organization.append(period);
+      organization.textContent = copy.org;
       meta.append(type, title, organization);
+      if (copy.lab) meta.append(element("p", "experience-lab", copy.lab));
+      const period = [copy.period, copy.location].filter(Boolean).join(" · ");
+      if (copy.lab) meta.append(element("p", "experience-period", period));
+      else organization.append(` · ${period}`);
       header.append(meta);
 
       const description = document.createElement("p");
@@ -1325,7 +1329,7 @@
 
       const tags = document.createElement("div");
       tags.className = "tag-list compact";
-      (experience.tags || []).forEach((tag) => {
+      (copy.tags || experience.tags || []).forEach((tag) => {
         const tagElement = document.createElement("span");
         tagElement.textContent = tag;
         tags.append(tagElement);
@@ -1335,10 +1339,24 @@
       details.className = "detail-link";
       details.type = "button";
       details.dataset.detailId = experience.detailId;
+      details.setAttribute("aria-haspopup", "dialog");
+      details.setAttribute("aria-label", `${translations[language]["details.see"]} — ${copy.title}`);
       details.dataset.i18n = "details.see";
       details.textContent = translations[language]["details.see"];
 
-      body.append(header, description, tags, details);
+      const actions = element("div", "experience-actions");
+      actions.append(details);
+      const link = detailContent[experience.detailId]?.link;
+      if (link && copy.linkLabel) {
+        const lab = element("a", "experience-lab-link", copy.linkLabel);
+        lab.href = link;
+        lab.target = "_blank";
+        lab.rel = "noopener";
+        actions.append(lab);
+      }
+      body.append(header);
+      if (!experience.compact) body.append(description, tags);
+      body.append(actions);
       article.append(body);
       experienceList.append(article);
     });
@@ -1485,15 +1503,19 @@
 
     const gallery = detailModal.querySelector("[data-modal-gallery]");
     gallery.innerHTML = "";
+    gallery.classList.toggle("detail-gallery--five", item.images.length === 5);
     item.images.forEach((src, index) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "modal-gallery__zoom-btn";
-      btn.setAttribute("aria-label", `Zoom image ${index + 1}`);
+      const photo = galleryItems.find(entry => entry.src === src);
+      const label = currentLanguage === "vi" ? "Phóng to ảnh" : "Zoom image";
+      const caption = photo && localized(photo, "captionEn", "captionVi");
+      btn.setAttribute("aria-label", `${label} ${index + 1} — ${caption || copy.title}`);
 
       const img = document.createElement("img");
       img.src = src;
-      img.alt = `${copy.title} image ${index + 1}`;
+      img.alt = "";
       img.width = 400;
       img.height = 300;
       img.loading = "lazy";
@@ -1506,7 +1528,7 @@
           openLightbox(galleryIndex);
         } else {
           // Temporarily inject into galleryItems for lightbox display
-          const tempItem = { src, alt: img.alt, captionEn: copy.title, captionVi: copy.title };
+          const tempItem = { src, alt: copy.title, captionEn: copy.title, captionVi: copy.title };
           const tempIndex = galleryItems.length;
           galleryItems.push(tempItem);
           openLightbox(tempIndex);
@@ -1523,7 +1545,7 @@
 
     const tags = detailModal.querySelector("[data-modal-tags]");
     tags.innerHTML = "";
-    item.tags.forEach((tag) => {
+    (copy.tags || item.tags).forEach((tag) => {
       const span = document.createElement("span");
       span.textContent = tag;
       tags.appendChild(span);
@@ -1629,6 +1651,15 @@
 
   const moveLightbox = (direction) => {
     if (lightbox.classList.contains("paper-viewer")) return;
+    const detail = detailContent[activeDetailId];
+    if (detail?.loopGallery && detail.images.length) {
+      const images = detail.images;
+      const current = images.indexOf(galleryItems[activeGalleryIndex].src);
+      const src = images[(current + direction + images.length) % images.length];
+      activeGalleryIndex = galleryItems.findIndex(item => item.src === src);
+      renderLightbox(activeGalleryIndex);
+      return;
+    }
     const nextIndex = (activeGalleryIndex + direction + galleryItems.length) % galleryItems.length;
     activeGalleryIndex = nextIndex;
     renderLightbox(nextIndex);
