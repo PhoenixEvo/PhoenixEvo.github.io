@@ -664,6 +664,18 @@
   // The paper list is rebuilt when the language changes.
   let disposeOrbit;
   const orbitState = { rate: "50", split: 50, time: 0, method: false, playing: null };
+  // Retain at most two small clips across rate switches and language changes.
+  const mobileOrbits = new Map();
+  const mobileClip = (src) => {
+    const cached = mobileOrbits.get(src);
+    if (cached && !cached.error && cached.hasAttribute("src")) return cached;
+    const clip = document.createElement("video");
+    clip.muted = clip.loop = clip.playsInline = true;
+    clip.preload = "auto";
+    clip.src = src;
+    mobileOrbits.set(src, clip);
+    return clip;
+  };
 
   const renderOrbit = (data, figure) => {
     const view = document.getElementById("orbit-template").content.firstElementChild.cloneNode(true);
@@ -691,6 +703,18 @@
     const wantsPlay = () => state.playing ?? !(reduceMotion.matches || navigator.connection?.saveData);
     const canPlay = () => visible && !document.hidden && !state.method && wantsPlay() && !failed;
     const full = () => document.fullscreenElement === player || player.classList.contains("expanded");
+    const mobile = matchMedia("(max-width: 820px), (pointer: coarse) and (max-height: 540px)").matches;
+    const progress = element("div", "orbit-buffer");
+    progress.hidden = true;
+    progress.setAttribute("aria-hidden", "true");
+    if (mobile) stage.append(progress);
+    let nearby = false;
+    let buffering = false;
+    let startedAt = 0;
+    let fastDownload = false;
+    let waitTimer;
+    let preloadTimer;
+    let canvasLimit = Infinity;
 
     const showScores = () => {
       const original = data.baseline;
@@ -720,25 +744,28 @@
 
     // Each source frame contains two complete 16:9 views, baseline first.
     const draw = () => {
-      const source = !failed && video?.readyState >= 2 ? video : poster;
+      const source = !failed && video?.readyState >= 2 && !(mobile && video.seeking) ? video : poster;
       if (!source) return;
       const width = (source.videoWidth || source.naturalWidth) / 2;
       const height = source.videoHeight || source.naturalHeight;
       if (!width || !height) return;
       const split = Math.round(width * state.split / 100);
-      if (canvas.width !== width) {
-        canvas.width = width;
-        canvas.height = height;
+      const target = Math.min(width, canvasLimit);
+      if (canvas.width !== target) {
+        canvas.width = target;
+        canvas.height = Math.round(target * 9 / 16);
       }
-      if (split) context.drawImage(source, 0, 0, split, height, 0, 0, split, height);
+      const divider = Math.round(split * target / width);
+      if (divider) context.drawImage(source, 0, 0, split, height, 0, 0, divider, canvas.height);
       if (split < width) {
-        context.drawImage(source, width + split, 0, width - split, height, split, 0, width - split, height);
+        context.drawImage(source, width + split, 0, width - split, height, divider, 0, target - divider, canvas.height);
       }
     };
     const updateSplit = () => {
       state.split = Number(slider.value);
       stage.style.setProperty("--split", slider.value + "%");
       const divider = stage.clientWidth * state.split / 100;
+      if (mobile) canvasLimit = full() ? Infinity : Math.max(16, Math.ceil(stage.clientWidth * Math.min(devicePixelRatio, 2) / 16) * 16);
       originalLabel.style.visibility = divider < originalLabel.offsetWidth + 18 ? "hidden" : "";
       variantLabel.style.visibility = stage.clientWidth - divider < variantLabel.offsetWidth + 18 ? "hidden" : "";
       draw();
@@ -762,15 +789,69 @@
         : requestAnimationFrame(tick);
     };
     const release = () => {
+      clearTimeout(waitTimer);
+      clearTimeout(preloadTimer);
+      progress.hidden = true;
+      buffering = false;
+      if (poster) poster.onload = poster.onerror = null;
       if (!video) return;
       stopDrawing();
       if (video.readyState >= 2 && !video.seeking) state.time = video.currentTime;
       video.onplaying = video.onloadedmetadata = video.onseeked = video.onerror = null;
       video.onloadeddata = video.onwaiting = video.onpause = null;
+      video.onprogress = video.onsuspend = video.oncanplay = video.onstalled = null;
       video.pause();
-      video.removeAttribute("src");
-      video.load();
+      if (!mobile || video.error) {
+        video.removeAttribute("src");
+        video.load();
+      }
       video = null;
+    };
+
+    const finishBuffering = () => {
+      if (!buffering) return;
+      buffering = false;
+      progress.hidden = true;
+      sync();
+    };
+
+    const warmAlternate = () => {
+      const network = navigator.connection;
+      if (fastDownload && state.rate === "50" && canPlay() && !reduceMotion.matches &&
+          network?.effectiveType === "4g" && network.downlink >= 8 && !network.saveData) {
+        fastDownload = false;
+        mobileClip(data.prefix + "30-lite.mp4");
+      }
+    };
+
+    // Native media buffering lets the browser keep byte ranges and decode directly.
+    const checkBuffer = () => {
+      if (!video || failed) return;
+      const ranges = video.buffered;
+      const duration = video.duration || 6;
+      let end = 0;
+      for (let i = 0; i < ranges.length; i++) {
+        if (ranges.start(i) <= video.currentTime + 0.04 && ranges.end(i) >= video.currentTime) {
+          end = ranges.end(i);
+          break;
+        }
+      }
+      const elapsed = (performance.now() - startedAt) / 1000;
+      const complete = end >= duration - 0.05;
+      const ahead = Math.max(0, end - video.currentTime);
+      if (buffering) {
+        // Start with 2.5 s on fast links. Leave a larger margin on slower ones.
+        const remaining = duration - video.currentTime;
+        const speed = ahead / Math.max(elapsed, 0.01);
+        const goal = Math.max(2.5, remaining * (1 - speed) + 1.5);
+        progress.style.setProperty("--buffer", Math.min(1, ahead / Math.min(duration, goal)));
+        if (!complete && ahead < goal) return;
+        finishBuffering();
+      }
+      if (complete && ranges.length === 1 && ranges.start(0) === 0 && elapsed > 0.1 && elapsed < 2.5) {
+        fastDownload = true;
+        warmAlternate();
+      }
     };
 
     const load = () => {
@@ -781,26 +862,44 @@
         poster.onerror = () => {
           if (!video || failed) status.textContent = t("orbit.missing");
         };
-        poster.src = path + "-poster.webp";
+        poster.src = path + (mobile ? "-lite.webp" : "-poster.webp");
       }
       // A paused comparison still needs the matching frame after a rate change.
       // A first visit with reduced motion or data saving only needs the poster.
-      if (video || failed || (!canPlay() && !state.time)) return;
-      const clip = document.createElement("video");
+      const warm = mobile && nearby && wantsPlay() && !navigator.connection?.saveData && !reduceMotion.matches;
+      if (video || failed || (!canPlay() && !warm && !state.time)) return;
+      const clip = mobile ? mobileClip(path + "-lite.mp4") : document.createElement("video");
       video = clip;
-      clip.muted = clip.loop = clip.playsInline = true;
-      clip.preload = "auto";
+      if (!mobile) {
+        clip.muted = clip.loop = clip.playsInline = true;
+        clip.preload = "auto";
+      }
       clip.onloadedmetadata = () => {
         if (state.time > 0) clip.currentTime = state.time % clip.duration;
       };
       clip.onloadeddata = clip.onseeked = () => {
         if (!clip.seeking) {
+          clearTimeout(preloadTimer);
           status.textContent = "";
           draw();
+          if (mobile) checkBuffer();
         }
       };
-      clip.onwaiting = () => { status.textContent = t("orbit.loading"); };
+      clip.onwaiting = () => {
+        if (!mobile) status.textContent = t("orbit.loading");
+        else {
+          clearTimeout(waitTimer);
+          waitTimer = setTimeout(() => {
+            if (!canPlay() || clip.paused || clip.readyState >= 3) return;
+            progress.classList.add("waiting");
+            progress.hidden = false;
+          }, 350);
+        }
+      };
       clip.onplaying = () => {
+        clearTimeout(waitTimer);
+        progress.hidden = true;
+        if (mobile) warmAlternate();
         status.textContent = "";
         stopDrawing();
         tick();
@@ -811,27 +910,51 @@
       };
       clip.onerror = () => {
         failed = true;
+        clearTimeout(preloadTimer);
+        progress.hidden = true;
         stopDrawing();
         draw();
         status.textContent = t(poster.complete && !poster.naturalWidth ? "orbit.missing" : "orbit.error");
         play.textContent = t("orbit.play");
       };
-      const mobile = matchMedia("(max-width: 820px)").matches || navigator.connection?.saveData;
-      clip.src = path + (mobile ? "-mobile.mp4" : ".mp4");
+      if (!mobile) {
+        clip.src = path + (navigator.connection?.saveData ? "-mobile.mp4" : ".mp4");
+        return;
+      }
+      buffering = true;
+      fastDownload = false;
+      progress.classList.remove("waiting");
+      startedAt = performance.now();
+      clip.onprogress = clip.oncanplay = checkBuffer;
+      // Some mobile browsers cap preloading until play() is called.
+      clip.onsuspend = clip.onstalled = finishBuffering;
+      preloadTimer = setTimeout(() => {
+        if (clip.readyState < 2) finishBuffering();
+      }, 3000);
+      if (clip.readyState >= 1) {
+        clip.currentTime = state.time % clip.duration;
+        draw();
+      }
+      checkBuffer();
     };
 
     const sync = () => {
-      if (visible && !state.method && !document.hidden) load();
+      if ((visible || nearby) && !state.method && !document.hidden) load();
       play.textContent = t(wantsPlay() && !failed ? "orbit.pause" : "orbit.play");
       if (!canPlay()) {
         video?.pause();
         stopDrawing();
-        if (!failed) status.textContent = video && video.readyState < 2 ? t("orbit.loading") : "";
+        progress.hidden = true;
+        if (!failed) status.textContent = !mobile && video && video.readyState < 2 ? t("orbit.loading") : "";
+        return;
+      }
+      if (buffering) {
+        progress.hidden = false;
         return;
       }
       if (!video.paused) return;
       const current = video;
-      if (current.readyState < 2) status.textContent = t("orbit.loading");
+      if (!mobile && current.readyState < 2) status.textContent = t("orbit.loading");
       current.play().catch((error) => {
         if (current !== video || failed || error.name === "AbortError") return;
         state.playing = false;
@@ -901,6 +1024,11 @@
       sync();
     });
     observer.observe(stage);
+    const preloader = mobile && new IntersectionObserver(([entry]) => {
+      nearby = entry.isIntersecting;
+      if (nearby) sync();
+    }, { rootMargin: "1000px 0px" });
+    if (preloader) preloader.observe(stage);
     const resize = new ResizeObserver(updateSplit);
     resize.observe(stage);
     labelFull();
@@ -908,6 +1036,7 @@
     setMethod(state.method);
     disposeOrbit = () => {
       observer.disconnect();
+      if (preloader) preloader.disconnect();
       resize.disconnect();
       lifetime.abort();
       if (player.classList.contains("expanded")) toggleExpanded();

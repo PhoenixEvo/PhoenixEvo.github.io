@@ -1427,6 +1427,29 @@ h3 {
   text-align: center;
 }
 .orbit-status:empty { display: none; }
+.orbit-buffer {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: #071e28a6;
+  pointer-events: none;
+}
+.orbit-buffer::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: #5eead4;
+  transform: scaleX(var(--buffer, 0));
+  transform-origin: left;
+  transition: transform 180ms linear;
+}
+.orbit-buffer.waiting::before { transform: scaleX(0.3); }
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-buffer.waiting::before { animation: orbit-wait 1s ease-in-out infinite alternate; }
+}
+@keyframes orbit-wait {
+  to { transform: translateX(70%) scaleX(0.3); }
+}
 .orbit-controls {
   padding: 0.5rem 0.7rem;
   justify-content: space-between;
